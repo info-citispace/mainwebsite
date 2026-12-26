@@ -1,918 +1,209 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-PH">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-  <title>Dorms - Citispace Properties</title>
-  
-  <script>
-    if (window.location.pathname.endsWith('index.html')) {
-      var newUrl = window.location.href.replace('index.html', '');
-      window.history.replaceState({}, document.title, newUrl);
-    }
-    if (window.location.pathname.includes('.html') && !window.location.pathname.endsWith('index.html')) {
-      var cleanUrl = window.location.href.replace('.html', '');
-      window.history.replaceState({}, document.title, cleanUrl);
-    }
-  </script>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <style>
-    :root {
-      --bg-primary: #ffffff;
-      --bg-secondary: #fafefe;
-      --bg-tertiary: #f2f9fc;
-      --text-primary: #1e2b2f;
-      --text-secondary: #4A627A;
-      --text-tertiary: #5f7e88;
-      --accent-1: #0f4c5c;
-      --accent-2: #eb5c20;
-      --border-light: #eaf0f2;
-      --border-medium: #e3f0f5;
-      --shadow-light: rgba(15, 76, 92, 0.08);
-      --shadow-medium: rgba(15, 76, 92, 0.1);
-      --card-bg: #ffffff;
-      --recommend-bg: #e8a317;
-      --new-bg: #2ecc71;
-      --promo-bg: #ff4444;
-      --male-bg: #2c7da0;
-      --female-bg: #d96c6c;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; color: var(--text-primary); background-color: var(--bg-primary); line-height: 1.5; overflow-x: hidden; }
-    .container { max-width: 1280px; margin: 0 auto; padding: 0 16px; width: 100%; }
-    img { max-width: 100%; height: auto; display: block; }
-    .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid var(--border-light); }
-    .logo { display: flex; align-items: center; gap: 6px; font-size: 1.5rem; font-weight: 700; color: var(--text-primary); }
-    .logo-img { height: 50px; width: auto; }
-    .logo span { color: var(--accent-2); }
-    .nav-links { display: flex; gap: 32px; font-weight: 500; flex-wrap: wrap; justify-content: center; }
-    .nav-links a { text-decoration: none; color: var(--text-primary); transition: color 0.2s; font-size: 1rem; white-space: nowrap; padding: 4px 0; }
-    .nav-links a:hover, .nav-links a.active { color: var(--accent-2); }
-    @media (max-width: 550px) {
-      .navbar { flex-direction: column; text-align: center; gap: 12px; padding: 15px 0; }
-      .logo { justify-content: center; width: 100%; font-size: 1.2rem; }
-      .logo-img { height: 40px; }
-      .nav-links { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 16px; overflow-x: auto; padding-bottom: 4px; width: 100%; }
-      .nav-links a { font-size: 0.85rem; }
-    }
-    .page-header { background: var(--accent-1); color: white; padding: 30px 0; margin-bottom: 30px; border-radius: 0 0 30px 30px; text-align: center; }
-    .page-header h1 { font-size: 1.8rem; font-weight: 700; margin-bottom: 10px; }
-    .page-header p { font-size: 0.95rem; opacity: 0.9; max-width: 700px; margin: 0 auto; padding: 0 15px; }
-    .filter-section { text-align: center; margin: 30px 0; }
-    .filter-title { font-size: 1.3rem; font-weight: 600; color: var(--accent-1); margin-bottom: 15px; }
-    .filter-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .filter-tag { background: var(--bg-primary); border: 2px solid var(--border-medium); color: var(--accent-1); padding: 8px 16px; border-radius: 50px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s; }
-    .filter-tag:hover, .filter-tag.active { background: var(--accent-1); color: white; border-color: var(--accent-1); }
-    .room-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 30px 0; }
-    .room-card { 
-      display: flex; 
-      flex-direction: column; 
-      height: 100%; 
-      background: var(--card-bg); 
-      border-radius: 20px; 
-      overflow: hidden; 
-      box-shadow: 0 2px 8px var(--shadow-light); 
-      transition: transform 0.2s, box-shadow 0.2s; 
-      border: 1px solid var(--border-medium); 
-      position: relative; 
-      cursor: pointer;
-    }
-    .room-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px var(--shadow-medium); }
-    .room-image { position: relative; height: 180px; overflow: hidden; pointer-events: none; }
-    .room-image img { width: 100%; height: 100%; object-fit: cover; }
-    .room-content { 
-      display: flex; 
-      flex-direction: column; 
-      flex: 1; 
-      padding: 18px; 
-      pointer-events: none;
-    }
-    .room-title { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; color: var(--text-primary); line-height: 1.3; }
-    .location-text { 
-      display: inline-flex; 
-      align-items: center; 
-      gap: 6px; 
-      font-size: 0.8rem; 
-      color: var(--text-tertiary); 
-      margin-bottom: 12px; 
-      margin-top: 0;
-    }
-    .room-features { 
-      display: flex; 
-      flex-wrap: wrap; 
-      gap: 6px; 
-      margin-bottom: 15px; 
-      min-height: auto;
-    }
-    .feature-badge { 
-      background: var(--bg-tertiary); 
-      padding: 4px 10px; 
-      border-radius: 20px; 
-      font-size: 0.7rem; 
-      color: var(--accent-1); 
-      display: inline-flex; 
-      align-items: center; 
-      gap: 4px;
-      white-space: nowrap;
-    }
-    .price-container { margin-top: auto; margin-bottom: 12px; }
-    .price-wrapper { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
-    .room-price { font-size: 1.2rem; font-weight: 700; color: var(--accent-2); }
-    .old-price { font-size: 0.85rem; color: var(--text-tertiary); text-decoration: line-through; }
-    .room-price small { font-size: 0.75rem; font-weight: normal; color: var(--text-tertiary); }
-    .vat-text { font-size: 0.65rem; color: var(--text-tertiary); margin-bottom: 0; display: block; }
-    .room-actions { 
-      display: flex; 
-      gap: 10px; 
-      margin-top: 0; 
-      pointer-events: auto;
-    }
-    .btn-secondary, .btn-inquire { 
-      flex: 1; 
-      text-align: center; 
-      padding: 10px 0; 
-      border-radius: 30px; 
-      font-weight: 600; 
-      font-size: 0.85rem; 
-      cursor: pointer; 
-      border: none; 
-      transition: all 0.2s; 
-    }
-    .btn-secondary { background: transparent; border: 2px solid var(--accent-1); color: var(--accent-1); }
-    .btn-secondary:hover { background: var(--accent-1); color: white; }
-    .btn-inquire { background: var(--accent-1); border: 2px solid var(--accent-1); color: white; }
-    .btn-inquire:hover { background: var(--accent-2); border-color: var(--accent-2); }
-    .room-capacity { position: absolute; top: 10px; left: 10px; background: var(--accent-1); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; display: flex; align-items: center; gap: 4px; z-index: 10; pointer-events: none; }
-    .recommended-badge { position: absolute; top: 10px; right: 10px; background: var(--recommend-bg); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; gap: 5px; z-index: 10; pointer-events: none; }
-    .new-badge { position: absolute; top: 10px; right: 10px; background: var(--new-bg); color: white; padding: 4px 12px; border-radius: 20px; font-size: 0.7rem; font-weight: 700; display: flex; align-items: center; gap: 5px; z-index: 10; pointer-events: none; }
-    .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.6); animation: fadeIn 0.2s; overflow-y: auto; padding: 10px; }
-    .modal-content { position: relative; background: var(--card-bg); margin: 20px auto; width: 100%; max-width: 1000px; border-radius: 24px; animation: slideUp 0.2s; overflow: hidden; }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    body.modal-open { overflow: hidden; position: fixed; width: 100%; height: 100%; }
-    #detailsModal .modal-content { display: flex; flex-direction: column; max-height: 90vh; }
-    #detailsModal .details-left { background: var(--accent-1); color: white; padding: 20px; max-height: 45vh; overflow-y: auto; }
-    #detailsModal .details-right { background: var(--bg-primary); height: 45vh; display: flex; flex-direction: column; }
-    #detailsModal h2 { font-size: 1.3rem; margin-bottom: 6px; padding-right: 30px; }
-    #detailsModal .room-desc { font-size: 0.8rem; margin-bottom: 12px; opacity: 0.9; }
-    #detailsModal .details-card { background: rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-    #detailsModal .details-card h3 { font-size: 0.85rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; color: white; }
-    #detailsModal .details-grid { display: flex; gap: 20px; flex-wrap: wrap; }
-    .contract-options { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
-    .contract-badge { background: rgba(255,255,255,0.2); border-radius: 30px; padding: 4px 12px; text-align: center; flex: 1; min-width: 100px; }
-    .contract-badge .term { font-size: 0.7rem; font-weight: 600; opacity: 0.8; }
-    .contract-badge .duration { font-size: 0.85rem; font-weight: 700; }
-    .contract-note { 
-      font-size: 0.7rem; 
-      opacity: 0.8; 
-      margin-top: 8px; 
-      text-align: center; 
-      font-style: italic;
-      color: rgba(255,255,255,0.7);
-    }
-    #detailsModal .inclusions-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
-    #detailsModal .inclusion-item { display: flex; align-items: center; gap: 5px; font-size: 0.75rem; color: white; }
-    #detailsModal .schedule-btn { width: 100%; background: white; border: none; color: var(--accent-2); padding: 10px; border-radius: 30px; font-weight: 600; cursor: pointer; margin-top: 12px; }
-    #detailsModal .main-image-container { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary); min-height: 200px; }
-    #detailsModal .slideshow-image { max-width: 100%; max-height: 100%; object-fit: contain; }
-    #detailsModal .nav-arrow { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.6); color: white; border: none; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; z-index: 20; }
-    #detailsModal .nav-arrow.left { left: 12px; }
-    #detailsModal .nav-arrow.right { right: 12px; }
-    #detailsModal .dots-container { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 5px; background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 30px; z-index: 20; }
-    #detailsModal .dot { width: 6px; height: 6px; background: rgba(255,255,255,0.5); border-radius: 50%; cursor: pointer; }
-    #detailsModal .dot.active { background: white; width: 8px; height: 8px; }
-    #detailsModal .image-counter { position: absolute; top: 10px; left: 10px; background: rgba(0,0,0,0.6); color: white; padding: 3px 8px; border-radius: 30px; font-size: 0.7rem; z-index: 20; }
-    #detailsModal .thumbnail-strip { display: flex; gap: 8px; padding: 8px; background: var(--bg-primary); overflow-x: auto; height: 60px; align-items: center; border-top: 1px solid var(--border-medium); }
-    #detailsModal .thumbnail { width: 50px; height: 45px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; flex-shrink: 0; }
-    #detailsModal .thumbnail.active { border-color: var(--accent-2); }
-    #appointmentModal .modal-content { display: flex; flex-direction: column; max-height: 90vh; max-width: 800px; }
-    #appointmentModal .appointment-left { background: #0f4c5c; color: white; padding: 20px; }
-    #appointmentModal .appointment-right { background: var(--bg-primary); padding: 20px; max-height: 60vh; overflow-y: auto; }
-    #appointmentModal h2 { font-size: 1.5rem; margin-bottom: 8px; padding-right: 30px; }
-    #appointmentModal .subtitle { font-size: 0.9rem; margin-bottom: 16px; opacity: 0.9; }
-    #appointmentModal .info-card { background: rgba(255,255,255,0.15); border-radius: 16px; padding: 16px; margin-bottom: 16px; }
-    #appointmentModal .phone-number { font-size: 1.3rem; font-weight: 700; }
-    #appointmentModal .social-card { background: rgba(255,255,255,0.15); border-radius: 16px; padding: 16px; }
-    #appointmentModal .form-title { font-size: 1.3rem; color: var(--accent-1); margin-bottom: 16px; }
-    #appointmentModal .form-group { margin-bottom: 16px; }
-    #appointmentModal label { display: block; margin-bottom: 6px; font-weight: 500; color: var(--accent-1); font-size: 0.85rem; }
-    #appointmentModal input, #appointmentModal select, #appointmentModal textarea { width: 100%; padding: 12px; border: 2px solid var(--border-medium); border-radius: 12px; font-size: 0.95rem; font-family: 'Inter', sans-serif; }
-    #appointmentModal .submit-btn { width: 100%; background: var(--accent-2); color: white; border: none; padding: 14px; border-radius: 40px; font-weight: 600; font-size: 1rem; cursor: pointer; margin-top: 8px; }
-    #appointmentModal .submit-btn:hover { background: #c44b3a; }
-    .footer { padding: 48px 0 32px; border-top: 1px solid var(--border-medium); margin-top: 40px; }
-    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
-    .footer-col .logo { display: flex; align-items: center; gap: 8px; font-size: 1.5rem; font-weight: 700; color: var(--accent-2); margin-bottom: 16px; }
-    .footer-col .logo span { color: var(--accent-1); }
-    .footer-col p { color: var(--text-secondary); margin-bottom: 24px; font-size: 0.95rem; }
-    .social-icons { display: flex; gap: 16px; margin-top: 20px; }
-    .social-icons i { font-size: 1.5rem; color: var(--accent-1); opacity: 0.7; cursor: pointer; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--bg-secondary); border-radius: 50%; transition: all 0.2s; }
-    .social-icons i:hover { opacity: 1; background: var(--accent-2); color: white; transform: translateY(-3px); }
-    .footer-col h5 { font-size: 1.2rem; color: var(--accent-1); margin-bottom: 24px; font-weight: 600; position: relative; padding-bottom: 10px; }
-    .footer-col h5::after { content: ''; position: absolute; left: 0; bottom: 0; width: 40px; height: 3px; background: var(--accent-2); border-radius: 2px; }
-    .footer-col a { display: block; color: var(--text-secondary); text-decoration: none; margin-bottom: 14px; font-size: 0.95rem; transition: all 0.2s; }
-    .footer-col a:hover { color: var(--accent-2); transform: translateX(5px); }
-    .footer-col .contact-info p { display: flex; align-items: center; margin-bottom: 16px; color: var(--text-secondary); }
-    .footer-col .contact-info p i { margin-right: 8px; color: var(--accent-2); width: 20px; }
-    .copyright { text-align: center; color: var(--text-tertiary); font-size: 0.9rem; padding-top: 32px; border-top: 1px solid var(--border-medium); margin-top: 20px; }
-    @media (min-width: 600px) { .room-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } .page-header h1 { font-size: 2.2rem; } }
-    @media (min-width: 900px) { .navbar { flex-direction: row; justify-content: space-between; } .logo { justify-content: flex-start; width: auto; } .nav-links { width: auto; overflow-x: visible; gap: 32px; } .room-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } .room-image { height: 200px; } #detailsModal .modal-content { flex-direction: row; max-height: 80vh; } #detailsModal .details-left { flex: 0.4; max-height: 80vh; } #detailsModal .details-right { flex: 0.6; height: 80vh; } #appointmentModal .modal-content { flex-direction: row; } #appointmentModal .appointment-left { flex: 1; } #appointmentModal .appointment-right { flex: 1; max-height: 70vh; } }
-    @media (min-width: 1200px) { .room-grid { grid-template-columns: repeat(4, 1fr); } }
-    @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; gap: 40px; } .footer-col { text-align: center; } .footer-col .logo { justify-content: center; } .footer-col h5::after { left: 50%; transform: translateX(-50%); } .room-actions { flex-direction: column; } .btn-secondary, .btn-inquire { width: 100%; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metro Manila Dorms &amp; Bedspaces | Citispace Properties</title>
+<meta name="description" content="Find a solo room or a shared dorm in Taguig and Mandaluyong. Filter by budget and room type, compare amenities and request a viewing.">
+<meta name="theme-color" content="#103f41">
+<link rel="canonical" href="https://www.citispace.com.ph/dorms">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Metro Manila Dorms &amp; Bedspaces | Citispace Properties">
+<meta property="og:description" content="Find a solo room or a shared dorm in Taguig and Mandaluyong. Filter by budget and room type, compare amenities and request a viewing.">
+<meta property="og:url" content="https://www.citispace.com.ph/dorms">
+<meta property="og:image" content="https://www.citispace.com.ph/assets/metro-manila.jpg">
+<meta property="og:image:alt" content="The Metro Manila skyline at sunset">
+<link rel="stylesheet" href="assets/site.css?v=1d987aea90a4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Citispace Properties","url":"https://www.citispace.com.ph/","logo":"https://www.citispace.com.ph/assets/logo.png","telephone":"+63 915 928 1059","email":"info@citispaceproperties.com","areaServed":["Taguig","Mandaluyong","Parañaque"],"sameAs":["https://www.facebook.com/citispacedorms","https://www.facebook.com/citispacerentalsph","https://www.facebook.com/citispacepropertiesph","https://www.facebook.com/profile.php?id=61578935614046","https://www.instagram.com/citispacedorms","https://www.tiktok.com/@citispaceph?lang=en","https://www.tiktok.com/@citispacedorms?lang=en"]}</script>
+<script src="assets/site.js?v=a7197225bf16" defer></script>
 </head>
-<body>
-  <div class="container">
-    <nav class="navbar">
-      <div class="logo"><img id="dynamicLogo" class="logo-img" src="Cpms logo (black).jpg"> Citispace <span>Dorms</span></div>
-      <div class="nav-links"><a href="index">Home</a><a href="dorms" class="active">Dorms</a><a href="homestay">Condotels</a><a href="prop">Partners</a><a href="contact">Contact</a></div>
-    </nav>
-    
-    <section class="page-header"><div class="container"><h1>Dorms • Condo Shares • Bedspace</h1><p>Affordable dorms near business districts. Quality rooms, smart prices.</p></div></section>
-
-    <div class="filter-section">
-      <h2 class="filter-title">Filter by Location</h2>
-      <div class="filter-tags">
-        <div class="filter-tag active" data-filter="all" data-filter-type="location">All Locations</div>
-        <div class="filter-tag" data-filter="taguig" data-filter-type="location">Taguig</div>
-        <div class="filter-tag" data-filter="mandaluyong" data-filter-type="location">Mandaluyong</div>
-      </div>
-    
-      <h2 class="filter-title" style="margin-top: 20px;">Filter by Room Type</h2>
-      <div class="filter-tags">
-        <div class="filter-tag active" data-filter="all" data-filter-type="room">All Rooms (92)</div>
-        <div class="filter-tag" data-filter="studio" data-filter-type="room">Studio</div>
-        <div class="filter-tag" data-filter="classic" data-filter-type="room">Classic</div>
-        <div class="filter-tag" data-filter="quad" data-filter-type="room">Quad Sharing</div>
-        <div class="filter-tag" data-filter="double" data-filter-type="room">Double Sharing</div>
-        <div class="filter-tag" data-filter="trio" data-filter-type="room">Trio Room</div>
-        <div class="filter-tag" data-filter="solo" data-filter-type="room">Solo Room</div>
-      </div>
-
-      <h2 class="filter-title" style="margin-top: 20px;">Filter by Gender</h2>
-      <div class="filter-tags">
-        <div class="filter-tag active" data-filter="all" data-filter-type="gender">All</div>
-        <div class="filter-tag" data-filter="male" data-filter-type="gender">Male</div>
-        <div class="filter-tag" data-filter="female" data-filter-type="gender">Female</div>
-      </div>
+<body data-page="dorms"><svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol><symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10" /> <path d="M7 17 17 7" /></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol><symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></symbol><symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></symbol><symbol id="i-building-2" viewBox="0 0 24 24"><path d="M10 12h4" /> <path d="M10 8h4" /> <path d="M14 21v-3a2 2 0 0 0-4 0v3" /> <path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2" /> <path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16" /></symbol><symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></symbol><symbol id="i-bed-double" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8" /> <path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4" /> <path d="M12 4v6" /> <path d="M2 18h20" /></symbol><symbol id="i-bed-single" viewBox="0 0 24 24"><path d="M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8" /> <path d="M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4" /> <path d="M3 18h18" /></symbol><symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /></symbol><symbol id="i-key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></symbol><symbol id="i-clock-3" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 6v6h4" /></symbol><symbol id="i-list-filter" viewBox="0 0 24 24"><path d="M2 5h20" /> <path d="M6 12h12" /> <path d="M9 19h6" /></symbol><symbol id="i-share-2" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></symbol><symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /> <path d="M2 8.82a15 15 0 0 1 20 0" /> <path d="M5 12.859a10 10 0 0 1 14 0" /> <path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol><symbol id="i-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18" /> <path d="M10 4 8.75 6.5 6 6" /> <path d="m14 20 1.25-2.5L18 18" /> <path d="m14 4 1.25 2.5L18 6" /> <path d="m17 21-3-6h-4" /> <path d="m17 3-3 6 1.5 3" /> <path d="M2 12h6.5L10 9" /> <path d="m20 10-1.5 2 1.5 2" /> <path d="M22 12h-6.5L14 15" /> <path d="m4 10 1.5 2L4 14" /> <path d="m7 21 3-6-1.5-3" /> <path d="m7 3 3 6h4" /></symbol><symbol id="i-rows-3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="M21 9H3" /> <path d="M21 15H3" /></symbol><symbol id="i-door-open" viewBox="0 0 24 24"><path d="M10 21H2" /> <path d="M10 3H7a2 2 0 0 0-2 2v16" /> <path d="M14 12h.01" /> <path d="M19 21V5a2 2 0 0 0-1.675-1.974l-6.163-1.013A1 1 0 0 0 10 3v18a1 1 0 0 0 1.124.992z" /> <path d="M22 21h-3" /></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z" /> <path d="M20.7 3.3 9.34 14.66" /></symbol><symbol id="i-briefcase-business" viewBox="0 0 24 24"><path d="M12 12h.01" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M22 13a18.15 18.15 0 0 1-20 0" /> <rect width="20" height="14" x="2" y="6" rx="2" /></symbol><symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" /> <path d="M20 2v4" /> <path d="M22 4h-4" /> <circle cx="4" cy="20" r="2" /></symbol><symbol id="i-messages-square" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /> <path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719" /></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /> <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /> <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol><symbol id="i-camera-off" viewBox="0 0 24 24"><path d="M14.564 14.558a3 3 0 1 1-4.122-4.121" /> <path d="m2 2 20 20" /> <path d="M20 20H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 .819-.175" /> <path d="M9.695 4.024A2 2 0 0 1 10.004 4h3.993a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v7.344" /></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="m15 15 6 6" /> <path d="m15 9 6-6" /> <path d="M21 16v5h-5" /> <path d="M21 8V3h-5" /> <path d="M3 16v5h5" /> <path d="m3 21 6-6" /> <path d="M3 8V3h5" /> <path d="M9 9 3 3" /></symbol><symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16" /> <path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2" /> <circle cx="13" cy="7" r="1" fill="currentColor" /> <rect x="8" y="2" width="14" height="14" rx="2" /></symbol><symbol id="i-hotel" viewBox="0 0 24 24"><path d="M10 22v-6.57" /> <path d="M12 11h.01" /> <path d="M12 7h.01" /> <path d="M14 15.43V22" /> <path d="M15 16a5 5 0 0 0-6 0" /> <path d="M16 11h.01" /> <path d="M16 7h.01" /> <path d="M8 11h.01" /> <path d="M8 7h.01" /> <rect x="4" y="2" width="16" height="20" rx="2" /></symbol><symbol id="i-map-pinned" viewBox="0 0 24 24"><path d="M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0" /> <path d="M4.474 15h-.197a1 1 0 0 0-.969.753l-1.097 4.35a1.5 1.5 0 0 0 1.444 1.898L20.344 22a1.5 1.5 0 0 0 1.446-1.897l-1.098-4.35a1 1 0 0 0-.969-.753h-.197" /> <circle cx="12" cy="8" r="2" /></symbol><symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /></symbol><symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <line x1="12" x2="12" y1="8" y2="12" /> <line x1="12" x2="12.01" y1="16" y2="16" /></symbol><symbol id="i-calendar-check" viewBox="0 0 24 24"><path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="m9 15 2 2 4-4" /></symbol><symbol id="i-chevrons-up-down" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5" /> <path d="m7 9 5-5 5 5" /></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="M12 5v14" /></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol><symbol id="i-badge-percent" viewBox="0 0 24 24"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m15 9-6 6" /> <path d="M9 9h.01" /> <path d="M15 15h.01" /></symbol><symbol id="i-calendar-range" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M16 2v3" /> <path d="M3 9h18" /> <path d="M8 2v3" /> <path d="M17 13h-6" /> <path d="M13 17H7" /> <path d="M7 13h.01" /> <path d="M17 17h.01" /></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></symbol><symbol id="i-hand-coins" viewBox="0 0 24 24"><path d="M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" /> <path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" /> <path d="m2 16 6 6" /> <circle cx="16" cy="9" r="2.9" /> <circle cx="6" cy="5" r="3" /></symbol><symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /> <path d="m21 3-7 7" /> <path d="m3 21 7-7" /> <path d="M9 21H3v-6" /></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" /> <path d="M7 2v20" /> <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2zm0 0v7" /></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /> <path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol></svg>
+<a href="#main" class="skip">Skip to content</a>
+  <header class="masthead"><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/logo.png" width="45" height="45" alt=""><span>Citispace <small>Properties</small></span><span class="sr-only"> home</span></a>
+    <nav class="nav" id="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="dorms.html" aria-current="page">Dorms</a><a href="homestay.html">Condotels</a><a href="rates.html">Rental rates</a><a href="prop.html">For owners</a><a class="mobile-contact" href="contact.html">Contact us</a></nav>
+    <div class="utilities">
+      <button class="saved-link" type="button" data-saved-list aria-label="Saved stays"><svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#i-heart"/></svg><span>Saved</span><b hidden></b></button>
+      <a class="btn dark contact-link" href="contact.html"><svg class="icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><use href="#i-message-circle"/></svg> Contact us</a>
+      <button class="menu round" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+    </div></div></header>
+<main id="main"><noscript><div class="wrap warning">Enable JavaScript for filters and requests, or call <a href="tel:+639159281059">+63 915 928 1059</a> to ask about a stay.</div></noscript>
+<section class="catalog-intro"><div class="wrap">
+  <div class="heading"><h1>Monthly dorms</h1><p>Compare bedspaces, shared studios and solo rooms in Taguig and Mandaluyong.</p></div>
+  <form id="search" class="search-box" action="stays.html" method="get" role="search" aria-label="Find a stay">
+    <label class="search-field"><svg class="icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg><span>Location</span><select aria-label="Location" name="city"><option value="" selected>All locations</option><option value="taguig">Taguig</option><option value="mandaluyong">Mandaluyong</option><option value="paranaque">Parañaque</option></select><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-chevron-down"/></svg></label><label class="search-field"><svg class="icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><use href="#i-bed-double"/></svg><span>Stay type</span><select aria-label="Stay type" name="stay"><option value="">All stays</option><option value="dorms" selected>Monthly dorm</option><option value="homestay">Nightly condo</option></select><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-chevron-down"/></svg></label><label class="search-field"><svg class="icon" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24"><use href="#i-wallet"/></svg><span>Max price</span><select aria-label="Max price" name="budget"><option value="" selected>Any budget</option><option value="m-5700">₱5,700 / month</option><option value="m-6000">₱6,000 / month</option><option value="m-6500">₱6,500 / month</option><option value="m-6700">₱6,700 / month</option><option value="m-7000">₱7,000 / month</option><option value="m-7500">₱7,500 / month</option><option value="m-8000">₱8,000 / month</option><option value="m-8500">₱8,500 / month</option><option value="m-10000">₱10,000 / month</option><option value="m-11000">₱11,000 / month</option><option value="m-12000">₱12,000 / month</option></select><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-chevron-down"/></svg></label>
+    <button class="btn accent" type="submit"><svg class="icon" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24"><use href="#i-search"/></svg> Search</button>
+  </form>
+  </div></section>
+  <section class="wrap catalogue" id="listings">
+    <div class="results-head">
+      <h2 id="count" aria-live="polite" aria-atomic="true">80 stays</h2>
+      <button class="filters-btn btn outline" aria-controls="filters" aria-expanded="false"><svg class="icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><use href="#i-sliders-horizontal"/></svg> Filters<span id="active-count"></span></button>
+      <label class="sort"><span>Sort by</span><select aria-label="Sort by" id="sort"><option value="">Featured</option><option value="low">Lowest first</option><option value="high">Highest first</option></select></label>
     </div>
-
-    <section class="room-grid" id="roomGrid"></section>
-
-    <footer class="footer">
-      <div class="footer-grid">
-        <div class="footer-col"><div class="logo"><span>Citispace Properties</span></div><p>Making property management simpler, making living experiences better. Rentals · Homestays · Property Management, one-stop professional service.</p><div class="social-icons"><i class="fab fa-facebook-f" onclick="window.open('https://www.facebook.com/citispacedorms')"></i><i class="fab fa-tiktok" onclick="window.open('https://www.tiktok.com/@citispacedorms?lang=en')"></i></div></div>
-        <div class="footer-col"><h5>Services</h5><a href="dorms">Dorms</a><a href="homestay">Condotels</a><a href="prop">Partners</a></div>
-        <div class="footer-col"><h5>Contact</h5><div class="contact-info"><p><i class="fa-regular fa-envelope"></i> info@citispaceproperties.com</p><p><i class="fas fa-phone"></i> (02) 8244-2883</p><p><i class="fa-regular fa-clock"></i> Mon‑Sun 9:00 am - 6:00 pm</p></div></div>
-      </div>
-      <div class="copyright">© 2026 Citispace Properties · Making Homes More Valuable</div>
-    </footer>
+    <form id="filters" class="filters" hidden>
+      <label><span>Building</span><select name="building" aria-label="Building"><option value="" selected>All buildings</option><option value="Azure Urban Residence">Azure Urban Residence</option><option value="Fame Residences">Fame Residences</option><option value="Light Residences">Light Residences</option><option value="Pines Peak">Pines Peak</option><option value="Pioneer Heights">Pioneer Heights</option><option value="Ridgewood Towers">Ridgewood Towers</option><option value="Sunshine 100 City Plaza">Sunshine 100 City Plaza</option></select></label>
+      <label><span>Room type</span><select name="type" aria-label="Room type"><option value="" selected>All rooms</option><option value="solo">Solo room</option><option value="double">Double sharing</option><option value="quad">Quad sharing</option><option value="classic">Classic room</option><option value="studio">Shared studio</option><option value="suite">Studio condo</option><option value="onebed">1-bedroom condo</option></select></label>
+      <label><span>Dorm occupancy</span><select name="gender" aria-label="Dorm occupancy"><option value="" selected>Any occupancy</option><option value="female">Female only</option><option value="male">Male only</option></select></label>
+      <label><span>Guests</span><select name="guests" aria-label="Guests"><option value="2">2+ guests</option><option value="3">3+ guests</option><option value="4">4 guests</option><option value="" selected>Any group size</option></select></label>
+      <button type="button" class="sub-link" data-reset>Reset all</button>
+    </form>
+    <div class="current-filters"></div>
+    <div class="lease-strip" id="lease-strip">
+      <label>Dorm lease <select id="lease" name="term"><option value="12" selected>12 months</option><option value="6">6 months</option><option value="short">2–5 months</option><option value="1">1 month</option></select></label>
+      <a href="rates.html" id="catalog-rates" class="sub-link">Compare rates <svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="full-notice" href="rates.html?property=pioneer">Pioneer Heights <span>Fully Occupied</span></a>
+    </div>
+    <p class="rate-note"><span id="sort-note" hidden>Monthly rates appear first, followed by nightly rates. Each group is sorted separately. </span><span id="catalog-note">Confirm availability and your final price with our team.</span></p>
+    <div class="grid" id="results"><article class="stay-card" data-id="D065">
+      <a class="card-link" href="dorms.html?room=D065" data-open="D065" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p090-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Double sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Double sharing · Female only · Floor 22</p>
+          <div class="card-cta"><p class="price"><strong>₱7,500–₱8,000</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D065" aria-label="Save Double sharing · Ridgewood Towers · D065" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D031">
+      <a class="card-link" href="dorms.html?room=D031" data-open="D031" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p056-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Pines Peak"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Mandaluyong</p>
+          <h3>Pines Peak</h3>
+          <p class="sub">Quad sharing · Female only · Floor 26</p>
+          <div class="card-cta"><p class="price"><strong>₱5,700–₱6,500</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D031" aria-label="Save Quad sharing · Pines Peak · D031" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D029">
+      <a class="card-link" href="dorms.html?room=D029" data-open="D029" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p054-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Female only · Floor 11</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500–₱6,700</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D029" aria-label="Save Quad sharing · Ridgewood Towers · D029" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D086">
+      <a class="card-link" href="dorms.html?room=D086" data-open="D086" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p111-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Solo room at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Solo room · Female only · Floor 18</p>
+          <div class="card-cta"><p class="price"><strong>₱8,500</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D086" aria-label="Save Solo room · Ridgewood Towers · D086" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D089">
+      <a class="card-link" href="dorms.html?room=D089" data-open="D089" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p483-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Double sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Double sharing · Female only · Floor 15</p>
+          <div class="card-cta"><p class="price"><strong>₱7,500–₱8,000</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D089" aria-label="Save Double sharing · Ridgewood Towers · D089" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D002">
+      <a class="card-link" href="dorms.html?room=D002" data-open="D002" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p027-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Shared studio at Pines Peak"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Mandaluyong</p>
+          <h3>Pines Peak</h3>
+          <p class="sub">Shared studio · Male only · Floor 15</p>
+          <div class="card-cta"><p class="price"><strong>₱6,000</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D002" aria-label="Save Shared studio · Pines Peak · D002" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D013">
+      <a class="card-link" href="dorms.html?room=D013" data-open="D013" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p038-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Male only · Floor 8</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D013" aria-label="Save Quad sharing · Ridgewood Towers · D013" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D014">
+      <a class="card-link" href="dorms.html?room=D014" data-open="D014" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p039-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Female only · Floor 7</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500–₱6,700</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D014" aria-label="Save Quad sharing · Ridgewood Towers · D014" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D015">
+      <a class="card-link" href="dorms.html?room=D015" data-open="D015" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p040-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Female only · Floor 15</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500–₱6,700</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D015" aria-label="Save Quad sharing · Ridgewood Towers · D015" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D016">
+      <a class="card-link" href="dorms.html?room=D016" data-open="D016" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p041-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Female only · Floor 13</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500–₱6,700</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D016" aria-label="Save Quad sharing · Ridgewood Towers · D016" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D017">
+      <a class="card-link" href="dorms.html?room=D017" data-open="D017" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p042-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Female only · Floor 7</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500–₱6,700</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D017" aria-label="Save Quad sharing · Ridgewood Towers · D017" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article><article class="stay-card" data-id="D018">
+      <a class="card-link" href="dorms.html?room=D018" data-open="D018" data-term="12">
+        <div class="card-photo"><img src="assets/photos/p043-sm.webp" width="680" height="500" loading="lazy" decoding="async" alt="Quad sharing at Ridgewood Towers"><span class="badge">Dorm</span></div>
+        <div class="card-info">
+          <p class="city"><svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-map-pin"/></svg>Taguig</p>
+          <h3>Ridgewood Towers</h3>
+          <p class="sub">Quad sharing · Female only · Floor 20</p>
+          <div class="card-cta"><p class="price"><strong>₱6,500–₱6,700</strong><span> / month</span></p><span class="view">View details <svg class="icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></span></div>
+          <p class="lease-caption">12-month lease · VAT excluded</p><p class="rate-disclaimer"><strong>Disclaimer:</strong> Rental rates, promotions, and availability are subject to change without prior notice.</p>
+        </div>
+      </a><button type="button" class="round save" data-save="D018" aria-label="Save Quad sharing · Ridgewood Towers · D018" aria-pressed="false"><svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-heart"/></svg></button>
+    </article></div>
+    <div class="empty" id="empty" hidden><svg class="icon" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24"><use href="#i-search"/></svg><h3>No stays match these filters</h3><p>Try another city, room type or budget.</p><button class="btn dark" data-reset>Clear filters</button></div>
+    <div class="load-row"><button id="more" class="btn outline" >Show more stays <svg class="icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24"><use href="#i-chevron-down"/></svg></button></div>
+  </section>
+  <section class="wrap block faq"><h2>Before you book</h2><div><details><summary>How long is a lease? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Ridgewood Tower has a one-month minimum. Pines Peak Tower has a six-month minimum. See the rental rates for each room and lease length.</p></details><details><summary>What do I pay at move-in? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>At Ridgewood and Pines Peak, one month’s rent in advance and a one-month security deposit are required. Electricity, water and other utilities are excluded and split equally among tenants.</p></details><details><summary>How can I see a room? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Select “Request a viewing” and choose a time. Viewings are offered every day from 9 am to 6 pm, Manila time. Holiday hours are tentative. Our team will confirm your appointment.</p></details></div></section>
+  <template id="copy-dorms" data-heading="Monthly dorms" data-intro="Compare bedspaces, shared studios and solo rooms in Taguig and Mandaluyong." data-title="Metro Manila Dorms &amp; Bedspaces | Citispace Properties" data-description="Find a solo room or a shared dorm in Taguig and Mandaluyong. Filter by budget and room type, compare amenities and request a viewing."><section class="wrap block faq"><h2>Before you book</h2><div><details><summary>How long is a lease? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Ridgewood Tower has a one-month minimum. Pines Peak Tower has a six-month minimum. See the rental rates for each room and lease length.</p></details><details><summary>What do I pay at move-in? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>At Ridgewood and Pines Peak, one month’s rent in advance and a one-month security deposit are required. Electricity, water and other utilities are excluded and split equally among tenants.</p></details><details><summary>How can I see a room? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Select “Request a viewing” and choose a time. Viewings are offered every day from 9 am to 6 pm, Manila time. Holiday hours are tentative. Our team will confirm your appointment.</p></details></div></section></template><template id="copy-homestay" data-heading="Nightly condotels" data-intro="Choose a furnished condo for a night, a week or a longer visit." data-title="Metro Manila Condotels &amp; Short Stays | Citispace Properties" data-description="Browse furnished studios and one-bedroom condos by the night in Taguig, Mandaluyong and Parañaque. Ask about dates and rates."><section class="wrap block faq"><h2>Before you book</h2><div><details><summary>What are the check-in and check-out times? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Check in from 3 pm and check out by 11 am, Manila time. Ask ahead if you need an earlier arrival or a later departure.</p></details><details><summary>Can I book just one night? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Yes. The minimum stay is one night. The listed discount for seven nights or more is 10%. Confirm the total and taxes with our team before booking.</p></details><details><summary>What does a stay include? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Units include Wi-Fi, air conditioning, linens and towels. Kitchen facilities and amenities vary by property. See the listing and ask about cleaning for longer stays.</p></details></div></section></template><template id="copy-stays" data-heading="Find a stay" data-intro="Explore dorms and furnished condos across Metro Manila." data-title="Find a Stay in Metro Manila | Citispace Properties" data-description="Compare monthly and nightly stays across Metro Manila. Narrow down listings by city, budget, building and room type."><section class="wrap block faq"><h2>Before you book</h2><div><details><summary>How long is a lease? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Ridgewood Tower has a one-month minimum. Pines Peak Tower has a six-month minimum. See the rental rates for each room and lease length.</p></details><details><summary>How can I see a room? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Select “Request a viewing” and choose a time. Viewings are offered every day from 9 am to 6 pm, Manila time. Holiday hours are tentative. Our team will confirm your appointment.</p></details><details><summary>What are the check-in and check-out times? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Check in from 3 pm and check out by 11 am, Manila time. Ask ahead if you need an earlier arrival or a later departure.</p></details><details><summary>Can I book just one night? <svg class="icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><p>Yes. The minimum stay is one night. The listed discount for seven nights or more is 10%. Confirm the total and taxes with our team before booking.</p></details></div></section></template>
+</main>
+<footer><div class="wrap">
+  <div class="footer-grid">
+    <div><a class="logo" href="index.html"><img src="assets/logo.png" width="45" height="45" alt=""><span>Citispace <small>Properties</small></span><span class="sr-only"> home</span></a><p>Dorms, short stays and property management across Metro Manila.</p></div>
+    <div><h2>Find a stay</h2><a href="dorms.html">Monthly dorms</a><a href="homestay.html">Nightly condotels</a><a href="rates.html">Rental rates</a><a href="stays.html">All listings</a></div>
+    <div><h2>Citispace</h2><a href="prop.html">For property owners</a><a href="contact.html">Contact us</a><a href="contact.html#careers">Careers</a><a href="contact.html#social">Social channels</a></div>
+    <div><h2>Talk to our team</h2><a href="tel:+63282442883"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-phone"/></svg> (02) 8244-2883</a><a href="mailto:info@citispaceproperties.com"><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-mail"/></svg> info@citispaceproperties.com</a><span><svg class="icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24"><use href="#i-clock-3"/></svg> Daily, 9 am – 6 pm · Manila</span></div>
   </div>
-
-  <div id="detailsModal" class="modal"><div class="modal-content"><button onclick="closeRoomDetailModal()" style="position:absolute;top:12px;right:16px;z-index:100;color:white;background:rgba(0,0,0,0.4);width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;border:none;">✕</button><div class="details-left"><h2 id="modalRoomTitle">Room Name</h2><div id="modalRoomGenderFloor" style="display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;"></div><p class="room-desc" id="modalRoomDescription">Modern room with premium amenities.</p><div class="details-card"><h3><i class="fas fa-info-circle"></i> Room Details</h3><div class="details-grid"><div class="details-item"><div class="details-label">Capacity</div><div class="details-value" id="modalRoomCapacity"><i class="fas fa-users"></i> <span id="capacityText">4 pax</span></div></div><div class="details-item"><div class="details-label">Price</div><div class="details-value price-value" id="modalRoomPrice">₱6,500 <span style="font-size:0.7rem;">/month</span></div></div></div></div><div class="details-card"><h3><i class="fas fa-calendar-alt"></i> Contract Lengths</h3><div class="contract-options"><div class="contract-badge"><div class="term">Short Term</div><div class="duration">1 - 5 months</div></div><div class="contract-badge"><div class="term">Long Term</div><div class="duration">6 - 12+ months</div></div></div><div class="contract-note"><i class="fas fa-info-circle"></i> Flexible lease terms available.</div></div><div class="details-card"><h3><i class="fas fa-check-circle"></i> Inclusions</h3><div class="inclusions-grid" id="modalRoomFeatures"></div></div><button class="schedule-btn" onclick="openAppointmentModalFromDetails()">Schedule Viewing</button></div><div class="details-right"><div class="main-image-container"><img id="slideshowImage" class="slideshow-image" src="" alt="Room Image"><button onclick="changeSlide(-1)" class="nav-arrow left">❮</button><button onclick="changeSlide(1)" class="nav-arrow right">❯</button><div class="dots-container" id="slideDots"></div><div class="image-counter"><span id="currentSlideNum">1</span> / <span id="totalSlidesNum">5</span></div></div><div class="thumbnail-strip" id="thumbnailContainer"></div></div></div></div>
-
-  <div id="appointmentModal" class="modal"><div class="modal-content"><button onclick="closeAppointmentModal()" style="position:absolute;top:12px;right:16px;background:rgba(0,0,0,0.2);border:none;width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer;color:white;z-index:100;">✕</button><div class="appointment-left"><h2>CONTACT US NOW</h2><p class="subtitle">Our team is always ready to assist you.</p><div class="info-card"><div class="availability">Marketing Team</div><div class="phone-number">+63 915 928 1059</div></div><div class="social-card"><div class="social-title">FOLLOW US</div><div class="social-links"><i class="fab fa-facebook"></i> Citispace Dorms<br><i class="fab fa-tiktok"></i> Citispace Dorms</div></div></div><div class="appointment-right"><h2 class="form-title">Appointment Details</h2>
-      <form action="https://formspree.io/f/xbdzwjbq" method="POST"><input type="hidden" name="_subject" value="New Dorms Appointment Request"><input type="text" name="_gotcha" style="display:none">
-        <div class="form-group"><label>Full Name *</label><input type="text" name="full_name" placeholder="Enter your full name" required></div>
-        <div class="form-group"><label>Gender</label><select name="gender"><option>Male</option><option>Female</option><option>Prefer not to say</option></select></div>
-        <div class="form-group"><label>Contact Number *</label><input type="tel" name="contact_number" placeholder="e.g., +63 917 123 4567" required></div>
-        <div class="form-group"><label>Email *</label><input type="email" name="email" placeholder="your@email.com" required></div>
-        <div class="form-group"><label>Viewing Date *</label><input type="date" name="viewing_date" required></div>
-        <div class="form-group"><label>Viewing Time *</label><select name="viewing_time" required><option>9:00 AM - 10:00 AM</option><option>10:00 AM - 11:00 AM</option><option>11:00 AM - 12:00 PM</option><option>1:00 PM - 2:00 PM</option><option>2:00 PM - 3:00 PM</option><option>3:00 PM - 4:00 PM</option><option>4:00 PM - 5:00 PM</option></select></div>
-        <div class="form-group"><label>Shift Schedule</label><select name="shift_schedule"><option>Day Shift</option><option>Night Shift</option></select></div>
-        <div class="form-group"><label>Preferred Room *</label><select name="preferred_room" id="preferredRoom" required><option>Studio Unit</option><option>Classic Room (6-8 pax)</option><option>Quad-sharing (4 pax)</option><option>Double-sharing (2 pax)</option><option>Solo Room (1 pax)</option><option>Trio Room (3 pax)</option></select></div>
-        <div class="form-group"><label>Preferred Bunk</label><select name="preferred_bunk"><option>Upper Deck</option><option>Lower Deck</option><option>No preference</option></select></div>
-        <div class="form-group"><label>Preferred Contract Length</label><select name="contract_length"><option>Short Term (1-5 months)</option><option>Long Term (6-12 months)</option><option>12+ months</option><option>Flexible / To be discussed</option></select></div>
-        <input type="hidden" name="room_id" id="selectedRoomId" value="">
-        <div class="form-group"><label>Additional Notes</label><textarea name="additional_notes" rows="2" placeholder="Any special requests..."></textarea></div>
-        <button type="submit" class="submit-btn">Submit Request</button>
-      </form>
-    </div></div></div>
-
-  <script>
-    const logoImg = document.getElementById('dynamicLogo');
-    let currentSlide = 0;
-    let currentRoomImages = [];
-    let currentRoomData = null;
-    let scrollPosition = 0;
-
-    // ============================================================
-    // CUSTOM IMAGE PATHS FOR EACH ROOM (ID 0 to 88) - COMPLETE
-    // ============================================================
-    const customRoomImages = {
-      0: ['dorms/studio/studio_mandaluyong_1.jpg', 'dorms/studio/studio_mandaluyong_1a.jpg', 'dorms/studio/studio_mandaluyong_1b.jpg', 'dorms/studio/studio_mandaluyong_1c.jpg', 'dorms/studio/studio_mandaluyong_1d.jpg', 'dorms/studio/studio_mandaluyong_1e.jpg'],
-      1: ['dorms/studio/studio_mandaluyong_2.jpg', 'dorms/studio/studio_mandaluyong_2a.jpg', 'dorms/studio/studio_mandaluyong_2b.jpg', 'dorms/studio/studio_mandaluyong_2c.jpg', 'dorms/studio/studio_mandaluyong_2d.jpg', 'dorms/studio/studio_mandaluyong_1e.jpg'],
-      2: ['dorms/studio/studio_mandaluyong_3.jpg', 'dorms/studio/studio_mandaluyong_3a.jpg', 'dorms/studio/studio_mandaluyong_3b.jpg', 'dorms/studio/studio_mandaluyong_3c.jpg', 'dorms/studio/studio_mandaluyong_3d.jpg'],
-      3: ['dorms/studio/studio_mandaluyong_4.jpg', 'dorms/studio/studio_mandaluyong_4a.jpg', 'dorms/studio/studio_mandaluyong_4b.jpg', 'dorms/studio/studio_mandaluyong_4c.jpg', 'dorms/studio/studio_mandaluyong_4d.jpg'],
-      4: ['dorms/studio/studio_mandaluyong_5.jpg', 'dorms/studio/studio_mandaluyong_5a.jpg', 'dorms/studio/studio_mandaluyong_5b.jpg', 'dorms/studio/studio_mandaluyong_5c.jpg', 'dorms/studio/studio_mandaluyong_5d.jpg'],
-      5: ['dorms/studio/studio_mandaluyong_6.jpg', 'dorms/studio/studio_mandaluyong_6a.jpg', 'dorms/studio/studio_mandaluyong_6b.jpg', 'dorms/studio/studio_mandaluyong_6c.jpg', 'dorms/studio/studio_mandaluyong_6d.jpg'],
-      6: ['dorms/classic/classic_taguig_1a.jpg', 'dorms/classic/classic_taguig_1b.jpg', 'dorms/classic/classic_taguig_1.jpg', 'dorms/classic/classic_taguig_1c.jpg'],
-      7: ['dorms/classic/classic_taguig_2.jpg', 'dorms/classic/classic_taguig_2a.jpg', 'dorms/classic/classic_taguig_2b.jpg', 'dorms/classic/classic_taguig_2c.jpg', 'dorms/classic/classic_taguig_2d.jpg'],
-      8: ['dorms/classic/classic_taguig_3.jpg', 'dorms/classic/classic_taguig_3a.jpg', 'dorms/classic/classic_taguig_3b.jpg', 'dorms/classic/classic_taguig_3c.jpg', 'dorms/classic/classic_taguig_3d.jpg'],
-      9: ['dorms/classic/classic_taguig_4.jpg', 'dorms/classic/classic_taguig_4a.jpg', 'dorms/classic/classic_taguig_4b.jpg', 'dorms/classic/classic_taguig_4c.jpg', 'dorms/classic/classic_taguig_4d.jpg'],
-      10: ['dorms/classic/classic_taguig_5.jpg', 'dorms/classic/classic_taguig_5a.jpg', 'dorms/classic/classic_taguig_5b.jpg', 'dorms/classic/classic_taguig_5c.jpg', 'dorms/classic/classic_taguig_5d.jpg'],
-      11: ['dorms/classic/classic_taguig_6.jpg', 'dorms/classic/classic_taguig_6a.jpg', 'dorms/classic/classic_taguig_6b.jpg', 'dorms/classic/classic_taguig_6c.jpg'],
-      12: ['dorms/classic/classic_taguig_7.jpg', 'dorms/classic/classic_taguig_7a.jpg', 'dorms/classic/classic_taguig_7b.jpg', 'dorms/classic/classic_taguig_7c.jpg', 'dorms/classic/classic_taguig_7d.jpg'],
-      13: ['dorms/quad/quad_taguig_1.jpg', 'dorms/quad/quad_taguig_1a.jpg', 'dorms/quad/quad_taguig_1b.jpg', 'dorms/quad/quad_taguig_1c.jpg', 'dorms/quad/quad_taguig_1d.jpg', 'dorms/quad/quad_taguig_1e.jpg'],
-      14: ['dorms/quad/quad_taguig_2.jpg', 'dorms/quad/quad_taguig_2a.jpg', 'dorms/quad/quad_taguig_2b.jpg', 'dorms/quad/quad_taguig_2c.jpg', 'dorms/quad/quad_taguig_2d.jpg', 'dorms/quad/quad_taguig_2e.jpg'],
-      15: ['dorms/quad/quad_taguig_3.jpg', 'dorms/quad/quad_taguig_3a.jpg', 'dorms/quad/quad_taguig_3b.jpg', 'dorms/quad/quad_taguig_3c.jpg', 'dorms/quad/quad_taguig_3d.jpg', 'dorms/quad/quad_taguig_3e.jpg'],
-      16: ['dorms/quad/quad_taguig_4.jpg', 'dorms/quad/quad_taguig_4a.jpg', 'dorms/quad/quad_taguig_4b.jpg', 'dorms/quad/quad_taguig_4c.jpg', 'dorms/quad/quad_taguig_4d.jpg', 'dorms/quad/quad_taguig_4e.jpg'],
-      17: ['dorms/quad/quad_taguig_5.jpg', 'dorms/quad/quad_taguig_5a.jpg', 'dorms/quad/quad_taguig_5b.jpg', 'dorms/quad/quad_taguig_5c.jpg', 'dorms/quad/quad_taguig_5d.jpg'],
-      18: ['dorms/quad/quad_taguig_6.jpg', 'dorms/quad/quad_taguig_6a.jpg', 'dorms/quad/quad_taguig_6b.jpg', 'dorms/quad/quad_taguig_6c.jpg', 'dorms/quad/quad_taguig_6d.jpg', 'dorms/quad/quad_taguig_6e.jpg'],
-      19: ['dorms/quad/quad_taguig_7.jpg', 'dorms/quad/quad_taguig_7a.jpg', 'dorms/quad/quad_taguig_7b.jpg', 'dorms/quad/quad_taguig_7c.jpg', 'dorms/quad/quad_taguig_7d.jpg', 'dorms/quad/quad_taguig_7e.jpg'],
-      20: ['dorms/quad/quad_taguig_8.jpg', 'dorms/quad/quad_taguig_8a.jpg', 'dorms/quad/quad_taguig_8b.jpg', 'dorms/quad/quad_taguig_8c.jpg', 'dorms/quad/quad_taguig_8d.jpg', 'dorms/quad/quad_taguig_8e.jpg'],
-      21: ['dorms/quad/quad_taguig_9.jpg', 'dorms/quad/quad_taguig_9a.jpg', 'dorms/quad/quad_taguig_9b.jpg', 'dorms/quad/quad_taguig_9c.jpg', 'dorms/quad/quad_taguig_9d.jpg', 'dorms/quad/quad_taguig_9e.jpg'],
-      22: ['dorms/quad/quad_taguig_10.jpg', 'dorms/quad/quad_taguig_10a.jpg', 'dorms/quad/quad_taguig_10b.jpg', 'dorms/quad/quad_taguig_10c.jpg', 'dorms/quad/quad_taguig_10d.jpg', 'dorms/quad/quad_taguig_10e.jpg'],
-      23: ['dorms/quad/quad_taguig_11.jpg', 'dorms/quad/quad_taguig_11a.jpg', 'dorms/quad/quad_taguig_11b.jpg', 'dorms/quad/quad_taguig_11c.jpg', 'dorms/quad/quad_taguig_11d.jpg'],
-      24: ['dorms/quad/quad_taguig_12a.jpg', 'dorms/quad/quad_taguig_12a.jpg', 'dorms/quad/quad_taguig_12b.jpg', 'dorms/quad/quad_taguig_12c.jpg', 'dorms/quad/quad_taguig_12d.jpg'],
-      25: ['dorms/quad/quad_taguig_13.jpg', 'dorms/quad/quad_taguig_13a.jpg', 'dorms/quad/quad_taguig_13b.jpg', 'dorms/quad/quad_taguig_13c.jpg', 'dorms/quad/quad_taguig_13d.jpg'],
-      26: ['dorms/quad/quad_taguig_14.jpg', 'dorms/quad/quad_taguig_14a.jpg', 'dorms/quad/quad_taguig_14b.jpg', 'dorms/quad/quad_taguig_14c.jpg', 'dorms/quad/quad_taguig_14d.jpg'],
-      27: ['dorms/quad/quad_taguig_15.jpg', 'dorms/quad/quad_taguig_15a.jpg', 'dorms/quad/quad_taguig_15b.jpg', 'dorms/quad/quad_taguig_15c.jpg', 'dorms/quad/quad_taguig_15d.jpg'],
-      28: ['dorms/quad/quad_taguig_16.jpg', 'dorms/quad/quad_taguig_16a.jpg', 'dorms/quad/quad_taguig_16b.jpg', 'dorms/quad/quad_taguig_16c.jpg', 'dorms/quad/quad_taguig_16d.jpg'],
-      29: ['dorms/quad/quad_taguig_17.jpg', 'dorms/quad/quad_taguig_17a.jpg', 'dorms/quad/quad_taguig_17b.jpg', 'dorms/quad/quad_taguig_17c.jpg', 'dorms/quad/quad_taguig_17d.jpg'],
-      30: ['dorms/quad/quad_manda_1.jpg', 'dorms/quad/quad_manda_1a.jpg', 'dorms/quad/quad_manda_1b.jpg', 'dorms/quad/quad_manda_1c.jpg', 'dorms/quad/quad_manda_1d.jpg', 'dorms/quad/quad_manda_1e.jpg'],
-      31: ['dorms/quad/quad_manda_2.jpg', 'dorms/quad/quad_manda_2a.jpg', 'dorms/quad/quad_manda_2b.jpg', 'dorms/quad/quad_manda_2c.jpg', 'dorms/quad/quad_manda_2d.jpg'],
-      32: ['dorms/quad/quad_manda_3.jpg', 'dorms/quad/quad_manda_3a.jpg', 'dorms/quad/quad_manda_3b.jpg', 'dorms/quad/quad_manda_3c.jpg', 'dorms/quad/quad_manda_3d.jpg', 'dorms/quad/quad_manda_3e.jpg'],
-      33: ['dorms/quad/quad_manda_4.jpg', 'dorms/quad/quad_manda_4a.jpg', 'dorms/quad/quad_manda_4b.jpg', 'dorms/quad/quad_manda_4c.jpg', 'dorms/quad/quad_manda_4d.jpg', 'dorms/quad/quad_manda_4e.jpg'],
-      34: ['dorms/quad/quad_manda_5.jpg', 'dorms/quad/quad_manda_5a.jpg', 'dorms/quad/quad_manda_5b.jpg', 'dorms/quad/quad_manda_5c.jpg', 'dorms/quad/quad_manda_5d.jpg', 'dorms/quad/quad_manda_5e.jpg'],
-      35: ['dorms/quad/quad_manda_6.jpg', 'dorms/quad/quad_manda_6a.jpg', 'dorms/quad/quad_manda_6b.jpg', 'dorms/quad/quad_manda_6c.jpg', 'dorms/quad/quad_manda_6d.jpg'],
-      36: ['dorms/quad/quad_manda_7.jpg', 'dorms/quad/quad_manda_7a.jpg', 'dorms/quad/quad_manda_7b.jpg', 'dorms/quad/quad_manda_7c.jpg', 'dorms/quad/quad_manda_7d.jpg', 'dorms/quad/quad_manda_7e.jpg'],
-      37: ['dorms/quad/quad_manda_8.jpg', 'dorms/quad/quad_manda_8a.jpg', 'dorms/quad/quad_manda_8b.jpg', 'dorms/quad/quad_manda_8c.jpg', 'dorms/quad/quad_manda_8d.jpg', 'dorms/quad/quad_manda_8e.jpg'],
-      38: ['dorms/quad/quad_manda_9.jpg', 'dorms/quad/quad_manda_9a.jpg', 'dorms/quad/quad_manda_9b.jpg', 'dorms/quad/quad_manda_9c.jpg', 'dorms/quad/quad_manda_9d.jpg', 'dorms/quad/quad_manda_9e.jpg'],
-      39: ['dorms/quad/quad_manda_10.jpg', 'dorms/quad/quad_manda_10a.jpg', 'dorms/quad/quad_manda_10b.jpg', 'dorms/quad/quad_manda_10c.jpg', 'dorms/quad/quad_manda_10d.jpg', 'dorms/quad/quad_manda_10e.jpg'],
-      40: ['dorms/double/double_taguig_1a.jpg', 'dorms/double/double_taguig_1b.jpg', 'dorms/double/double_taguig_1a.jpg', 'dorms/double/double_taguig_1c.jpg', 'dorms/double/double_taguig_1d.jpg'],
-      41: ['dorms/double/double_taguig_2a.jpg', 'dorms/double/double_taguig_2b.jpg', 'dorms/double/double_taguig_2.jpg', 'dorms/double/double_taguig_2c.jpg', 'dorms/double/double_taguig_2d.jpg'],
-      42: ['dorms/double/double_taguig_3.jpg', 'dorms/double/double_taguig_3a.jpg', 'dorms/double/double_taguig_3b.jpg', 'dorms/double/double_taguig_3c.jpg', 'dorms/double/double_taguig_3d.jpg'],
-      43: ['dorms/double/double_taguig_4b.jpg', 'dorms/double/double_taguig_4a.jpg', 'dorms/double/double_taguig_4.jpg', 'dorms/double/double_taguig_4c.jpg', 'dorms/double/double_taguig_4d.jpg'],
-      44: ['dorms/double/double_taguig_5.jpg', 'dorms/double/double_taguig_5a.jpg', 'dorms/double/double_taguig_5b.jpg', 'dorms/double/double_taguig_5c.jpg', 'dorms/double/double_taguig_5d.jpg'],
-      45: ['dorms/double/double_taguig_6.jpg', 'dorms/double/double_taguig_6a.jpg', 'dorms/double/double_taguig_6b.jpg', 'dorms/double/double_taguig_6c.jpg', 'dorms/double/double_taguig_6d.jpg'],
-      46: ['dorms/double/double_taguig_7.jpg', 'dorms/double/double_taguig_7a.jpg', 'dorms/double/double_taguig_7b.jpg', 'dorms/double/double_taguig_7c.jpg', 'dorms/double/double_taguig_7d.jpg'],
-      47: ['dorms/double/double_taguig_8.jpg', 'dorms/double/double_taguig_8a.jpg', 'dorms/double/double_taguig_8b.jpg', 'dorms/double/double_taguig_8c.jpg', 'dorms/double/double_taguig_8d.jpg'],
-      48: ['dorms/double/double_taguig_9.jpg', 'dorms/double/double_taguig_9a.jpg', 'dorms/double/double_taguig_9b.jpg', 'dorms/double/double_taguig_9c.jpg', 'dorms/double/double_taguig_9d.jpg'],
-      49: ['dorms/double/double_taguig_10.jpg', 'dorms/double/double_taguig_10a.jpg', 'dorms/double/double_taguig_10b.jpg', 'dorms/double/double_taguig_10c.jpg', 'dorms/double/double_taguig_10d.jpg'],
-      50: ['dorms/double/double_taguig_11.jpg', 'dorms/double/double_taguig_11a.jpg', 'dorms/double/double_taguig_11b.jpg', 'dorms/double/double_taguig_11c.jpg', 'dorms/double/double_taguig_11d.jpg'],
-      51: ['dorms/double/double_taguig_12.jpg', 'dorms/double/double_taguig_12a.jpg', 'dorms/double/double_taguig_12b.jpg', 'dorms/double/double_taguig_12c.jpg'],
-      52: ['dorms/double/double_taguig_13a.jpg', 'dorms/double/double_taguig_13.jpg', 'dorms/double/double_taguig_13b.jpg'],
-      53: ['dorms/double/double_taguig_14.jpg', 'dorms/double/double_taguig_14a.jpg', 'dorms/double/double_taguig_14b.jpg', 'dorms/double/double_taguig_14c.jpg', 'dorms/double/double_taguig_14d.jpg'],
-      54: ['dorms/double/double_taguig_15.jpg', 'dorms/double/double_taguig_15a.jpg', 'dorms/double/double_taguig_15b.jpg', 'dorms/double/double_taguig_15c.jpg', 'dorms/double/double_taguig_15d.jpg'],
-      55: ['dorms/double/double_taguig_16.jpg', 'dorms/double/double_taguig_16a.jpg', 'dorms/double/double_taguig_16b.jpg', 'dorms/double/double_taguig_16c.jpg', 'dorms/double/double_taguig_16d.jpg'],
-      56: ['dorms/double/double_taguig_17.jpg', 'dorms/double/double_taguig_17a.jpg', 'dorms/double/double_taguig_17b.jpg', 'dorms/double/double_taguig_17c.jpg', 'dorms/double/double_taguig_17d.jpg'],
-      57: ['dorms/double/double_taguig_18a.jpg', 'dorms/double/double_taguig_18.jpg', 'dorms/double/double_taguig_18b.jpg', 'dorms/double/double_taguig_18c.jpg', 'dorms/double/double_taguig_18d.jpg'],
-      58: ['dorms/double/double_taguig_19b.jpg', 'dorms/double/double_taguig_19a.jpg', 'dorms/double/double_taguig_19.jpg', 'dorms/double/double_taguig_19c.jpg', 'dorms/double/double_taguig_19d.jpg'],
-      59: ['dorms/double/double_taguig_20.jpg', 'dorms/double/double_taguig_20a.jpg', 'dorms/double/double_taguig_20b.jpg', 'dorms/double/double_taguig_20c.jpg', 'dorms/double/double_taguig_20d.jpg'],
-      60: ['dorms/double/double_taguig_21.jpg', 'dorms/double/double_taguig_21a.jpg', 'dorms/double/double_taguig_21b.jpg', 'dorms/double/double_taguig_21c.jpg', 'dorms/double/double_taguig_21d.jpg'],
-      61: ['dorms/double/double_taguig_22.jpg', 'dorms/double/double_taguig_22a.jpg', 'dorms/double/double_taguig_22b.jpg', 'dorms/double/double_taguig_22c.jpg', 'dorms/double/double_taguig_22d.jpg'],
-      62: ['dorms/double/double_taguig_23.jpg', 'dorms/double/double_taguig_23a.jpg', 'dorms/double/double_taguig_23b.jpg', 'dorms/double/double_taguig_23c.jpg', 'dorms/double/double_taguig_23d.jpg'],
-      63: ['dorms/double/double_taguig_24.jpg', 'dorms/double/double_taguig_24a.jpg', 'dorms/double/double_taguig_24b.jpg', 'dorms/double/double_taguig_24c.jpg', 'dorms/double/double_taguig_24d.jpg'],
-      64: ['dorms/double/double_taguig_25.jpg', 'dorms/double/double_taguig_25a.jpg', 'dorms/double/double_taguig_25b.jpg', 'dorms/double/double_taguig_25c.jpg', 'dorms/double/double_taguig_25d.jpg'],
-      65: ['dorms/double/double_taguig_26.jpg', 'dorms/double/double_taguig_26a.jpg', 'dorms/double/double_taguig_26b.jpg', 'dorms/double/double_taguig_26c.jpg', 'dorms/double/double_taguig_26d.jpg'],
-      66: ['dorms/double/double_taguig_27.jpg', 'dorms/double/double_taguig_27a.jpg', 'dorms/double/double_taguig_27b.jpg', 'dorms/double/double_taguig_27c.jpg', 'dorms/double/double_taguig_27d.jpg'],
-      67: ['dorms/double/double_taguig_28.jpg', 'dorms/double/double_taguig_28a.jpg', 'dorms/double/double_taguig_28b.jpg', 'dorms/double/double_taguig_28c.jpg', 'dorms/double/double_taguig_28d.jpg'],
-      68: ['dorms/double/double_taguig_29.jpg', 'dorms/double/double_taguig_29a.jpg', 'dorms/double/double_taguig_29b.jpg', 'dorms/double/double_taguig_29c.jpg', 'dorms/double/double_taguig_29d.jpg'],
-      69: ['dorms/double/double_taguig_30.jpg', 'dorms/double/double_taguig_30a.jpg', 'dorms/double/double_taguig_30b.jpg', 'dorms/double/double_taguig_30c.jpg', 'dorms/double/double_taguig_30d.jpg'],
-      70: ['dorms/double/double_taguig_31.jpg', 'dorms/double/double_taguig_31a.jpg', 'dorms/double/double_taguig_31b.jpg', 'dorms/double/double_taguig_31c.jpg', 'dorms/double/double_taguig_31d.jpg'],
-      71: ['dorms/double/double_manda_1.jpg', 'dorms/double/double_manda_1a.jpg', 'dorms/double/double_manda_1b.jpg', 'dorms/double/double_manda_1c.jpg', 'dorms/double/double_manda_1d.jpg'],
-      72: ['dorms/double/double_manda_2c.jpg', 'dorms/double/double_manda_2a.jpg', 'dorms/double/double_manda_2b.jpg', 'dorms/double/double_manda_2.jpg', 'dorms/double/double_manda_2d.jpg'],
-      73: ['dorms/double/double_manda_3.jpg', 'dorms/double/double_manda_3a.jpg', 'dorms/double/double_manda_3b.jpg', 'dorms/double/double_manda_3c.jpg', 'dorms/double/double_manda_3d.jpg'],
-      74: ['dorms/double/double_manda_4.jpg', 'dorms/double/double_manda_4a.jpg', 'dorms/double/double_manda_4b.jpg', 'dorms/double/double_manda_4c.jpg', 'dorms/double/double_manda_4d.jpg'],
-      75: ['dorms/solo/solo_taguig_1.jpg', 'dorms/solo/solo_taguig_1a.jpg', 'dorms/solo/solo_taguig_1b.jpg', 'dorms/solo/solo_taguig_1c.jpg', 'dorms/solo/solo_taguig_1d.jpg'],
-      76: ['dorms/solo/solo_taguig_2.jpg', 'dorms/solo/solo_taguig_2a.jpg', 'dorms/solo/solo_taguig_2b.jpg', 'dorms/solo/solo_taguig_2c.jpg', 'dorms/solo/solo_taguig_2d.jpg'], 
-      77: ['dorms/solo/solo_taguig_3.jpg', 'dorms/solo/solo_taguig_3a.jpg', 'dorms/solo/solo_taguig_3b.jpg', 'dorms/solo/solo_taguig_3c.jpg', 'dorms/solo/solo_taguig_3d.jpg'],
-      78: ['dorms/solo/solo_taguig_4.jpg', 'dorms/solo/solo_taguig_4a.jpg', 'dorms/solo/solo_taguig_4b.jpg', 'dorms/solo/solo_taguig_4c.jpg', 'dorms/solo/solo_taguig_4d.jpg'],
-      79: ['dorms/solo/solo_taguig_5.jpg', 'dorms/solo/solo_taguig_5a.jpg', 'dorms/solo/solo_taguig_5b.jpg', 'dorms/solo/solo_taguig_5c.jpg', 'dorms/solo/solo_taguig_5d.jpg'],
-      80: ['dorms/solo/solo_taguig_6.jpg', 'dorms/solo/solo_taguig_6a.jpg', 'dorms/solo/solo_taguig_6b.jpg', 'dorms/solo/solo_taguig_6c.jpg', 'dorms/solo/solo_taguig_6d.jpg'],
-      81: ['dorms/solo/solo_taguig_7.jpg', 'dorms/solo/solo_taguig_7a.jpg', 'dorms/solo/solo_taguig_7b.jpg', 'dorms/solo/solo_taguig_7c.jpg', 'dorms/solo/solo_taguig_7d.jpg'],
-      82: ['dorms/solo/solo_taguig_8.jpg', 'dorms/solo/solo_taguig_8a.jpg', 'dorms/solo/solo_taguig_8b.jpg', 'dorms/solo/solo_taguig_8c.jpg', 'dorms/solo/solo_taguig_8d.jpg'],
-      83: ['dorms/solo/solo_taguig_9.jpg', 'dorms/solo/solo_taguig_9a.jpg', 'dorms/solo/solo_taguig_9b.jpg', 'dorms/solo/solo_taguig_9c.jpg', 'dorms/solo/solo_taguig_9d.jpg'],
-      84: ['dorms/solo/solo_taguig_10.jpg', 'dorms/solo/solo_taguig_10a.jpg', 'dorms/solo/solo_taguig_10b.jpg', 'dorms/solo/solo_taguig_10c.jpg', 'dorms/solo/solo_taguig_10d.jpg'],
-      85: ['dorms/solo/solo_taguig_11.jpg', 'dorms/solo/solo_taguig_11a.jpg', 'dorms/solo/solo_taguig_11b.jpg', 'dorms/solo/solo_taguig_11c.jpg', 'dorms/solo/solo_taguig_11d.jpg'],
-      86: ['dorms/solo/solo_taguig_12.jpg', 'dorms/solo/solo_taguig_12a.jpg', 'dorms/solo/solo_taguig_12b.jpg', 'dorms/solo/solo_taguig_12c.jpg', 'dorms/solo/solo_taguig_12d.jpg'],
-      87: ['dorms/trio/trio_taguig_1.jpg', 'dorms/trio/trio_taguig_1a.jpg', 'dorms/trio/trio_taguig_1b.jpg', 'dorms/trio/trio_taguig_1c.jpg', 'dorms/trio/trio_taguig_1d.jpg'],
-
-      // ── NEW UNIT (3 bedrooms, Floor 15, Taguig, Female) ──────────
-      // Replace paths below with your actual image filenames
-      88: ['dorms/materials/1513-sala3.jpg', 'dorms/materials/1513-sala.jpg', 'dorms/materials/1513-cr.jpg', 'dorms/materials/1513-classic.jpg', 'dorms/materials/1513-classic2.jpg', 'dorms/materials/1513-classic3.jpg'],
-      89: ['dorms/materials/1513-sala2.jpg', 'dorms/materials/1513-sala3.jpg', 'dorms/materials/1513-cr.jpg', 'dorms/materials/1513-room1.jpg', 'dorms/materials/1513-room12.jpg'],
-      90: ['dorms/materials/1513-sala.jpg', 'dorms/materials/1513-sala2.jpg', 'dorms/materials/1513-cr.jpg', 'dorms/materials/1513-room2.jpg', 'dorms/materials/1513-room22.jpg'],
-    };
-    
-    // ============================================================
-    // CUSTOM GENDER ASSIGNMENT FOR EACH ROOM (ID 0 to 88)
-    // ============================================================
-    const customRoomGender = {
-      0: 'female', 1: 'male', 2: 'male', 3: 'male', 4: 'male', 5: 'male',
-      6: 'male', 7: 'male', 8: 'male', 9: 'male', 10: 'male', 11: 'male', 12: 'male',
-      13: 'male', 14: 'female', 15: 'female', 16: 'female', 17: 'female', 18: 'female', 19: 'female', 20: 'female', 21: 'female', 22: 'female',
-      23: 'female', 24: 'female', 25: 'female', 26: 'female', 27: 'female', 28: 'female', 29: 'female',
-      30: 'female', 31: 'female', 32: 'female', 33: 'female', 34: 'male', 35: 'male', 36: 'male', 37: 'female', 38: 'female', 39: 'female',
-      40: 'male', 41: 'male', 42: 'male', 43: 'male', 44: 'male', 45: 'male', 46: 'male', 47: 'male', 48: 'male', 49: 'male',
-      50: 'male', 51: 'male', 52: 'male', 53: 'male', 54: 'male', 55: 'female', 56: 'female', 57: 'female', 58: 'female', 59: 'female',
-      60: 'female', 61: 'female', 62: 'female', 63: 'female', 64: 'female', 65: 'female', 66: 'female', 67: 'female', 68: 'female', 69: 'female',
-      70: 'female', 71: 'male', 72: 'female', 73: 'female', 74: 'female',
-      75: 'female', 76: 'female', 77: 'female', 78: 'female', 79: 'female', 80: 'female', 81: 'female', 82: 'female', 83: 'female', 84: 'female', 85: 'female', 86: 'female',
-      87: 'female',
-      // New unit — all female
-      88: 'female', 89: 'female', 90: 'female',
-    };
-    
-    // ============================================================
-    // CUSTOM FLOOR NUMBERS FOR EACH ROOM
-    // ============================================================
-    const customRoomFloors = {
-      0: 5, 1: 5, 2: 15, 3: 17, 4: 18, 5: 23,
-      6: 12, 7: 13, 8: 6, 9: 4, 10: 9, 11: 8, 12: 4,
-      13: 8, 14: 7, 15: 15, 16: 13, 17: 7, 18: 20, 19: 12, 20: 25, 21: 24, 22: 16, 23: 5, 24: 22, 25: 17, 26: 16, 27: 18, 28: 4, 29: 11,
-      30: 26, 31: 26, 32: 10, 33: 10, 34: 11, 35: 11, 36: 5, 37: 11, 38: 11, 39: 15,
-      40: 12, 41: 12, 42: 13, 43: 13, 44: 6, 45: 6, 46: 4, 47: 4, 48: 8, 49: 8, 50: 9, 51: 9, 52: 8, 53: 8, 54: 4, 55: 7, 56: 15, 57: 13, 58: 7, 59: 20, 60: 12, 61: 25, 62: 24, 63: 16, 64: 5, 65: 22, 66: 17, 67: 16, 68: 18, 69: 4, 70: 11,
-      71: 11, 72: 11, 73: 26, 74: 10,
-      75: 7, 76: 15, 77: 13, 78: 7, 79: 20, 80: 25, 81: 24, 82: 16, 83: 5, 84: 22, 85: 17, 86: 18,
-      87: 11,
-      // New unit — all on floor 15
-      88: 15, 89: 15, 90: 15,
-    };
-    
-    // ============================================================
-    // CUSTOM PRICE ASSIGNMENT FOR EACH ROOM
-    // ============================================================
-    const customRoomPrices = {
-      0: 6500, 1: 6500, 2: 6000, 3: 6000, 4: 6000, 5: 6000, 
-      7: 6500, 10: 6500,
-      30: 6500, 31: 5700, 32: 5700, 33: 6500, 34: 6200, 35: 6500, 36: 6500, 37: 6200, 38: 6500, 
-      39: 6500, 71: 5500, 72: 5500, 73: 7500,
-      // New unit: classic at 6500 (no promo), both doubles at 7500
-      88: 6500, 89: 7500, 90: 7500,
-    };
-    
-    // ============================================================
-    // MOST RECOMMENDED ASSIGNMENT (Limited to 2-3 per filter)
-    // ============================================================
-    const customRoomRecommended = {
-      // Classic rooms (7 total) - keeping only 3 most recommended
-      6: true, 8: true, 10: true,
-      // Studio rooms (2) - keeping both
-      0: true, 3: true,
-      // Quad Taguig (5) - keeping 2
-      13: true, 17: true,
-      // Quad Mandaluyong (7) - keeping 2
-      31: true, 35: true,
-      // Solo rooms (12) - keeping 2
-      75: true, 80: true,
-    };
-    
-    // ============================================================
-    // NEW ROOM ASSIGNMENT
-    // 88 = Classic Room  | 89 = Double Sharing | 90 = Double Sharing
-    // All three are part of the new unit on Floor 15, Taguig, Female
-    // ============================================================
-    const customRoomNew = {
-      88: true,
-      89: true,
-      90: true,
-    };
-    
-    function getRoomHasRecommended(roomId) {
-      return customRoomRecommended[roomId] === true;
-    }
-    
-    function getRoomHasNew(roomId) {
-      return customRoomNew[roomId] === true;
-    }
-    
-    // ============================================================
-    // FRONT CARD TAGS (only 4 tags - compact)
-    // ============================================================
-    function getFrontCardTags(roomId, roomType, roomLocation, roomName, roomPrice) {
-      let acOrFan = 'Air Conditioning';
-      if (roomType === 'solo' && roomLocation === 'taguig') {
-        acOrFan = 'Fan Only';
-      }
-      
-      return [
-        'Free WiFi',
-        'Daily Housekeeping',
-        acOrFan,
-        'Pool & Gym'
-      ];
-    }
-    
-    // ============================================================
-    // MODAL INCLUSIONS TAGS (all tags - full list)
-    // ============================================================
-    function getModalInclusionTags(roomId, roomType, roomLocation, roomName, roomPrice) {
-      let crText = 'Shared CR';
-      
-      // Classic rooms: Own CR
-      if (roomType === 'classic') {
-        crText = 'Own CR';
-      }
-      
-      // Quad rooms in Pines Peak or Pioneer Heights with price 6500 -> Own CR
-      if (roomType === 'quad' && roomPrice === 6500 && (roomName.includes('Pines Peak') || roomName.includes('Pioneer Heights'))) {
-        crText = 'Own CR';
-      }
-      
-      let acOrFan = 'Air Conditioning';
-      if (roomType === 'solo' && roomLocation === 'taguig') {
-        acOrFan = 'Fan Only';
-      }
-      
-      return [
-        'Free High Speed WiFi',
-        'Personal Drawers',
-        'Shared Kitchen',
-        crText,
-        acOrFan,
-        'Daily Housekeeping',
-        'Pool & Gym Access'
-      ];
-    }
-    
-    function getRoomFloor(roomId) { return customRoomFloors[roomId] || null; }
-    function getRoomImages(roomId, roomType, roomLocation) {
-      if (customRoomImages[roomId]) return customRoomImages[roomId];
-      const placeholders = [];
-      for(let i = 1; i <= 5; i++) placeholders.push(`https://placehold.co/800x500/e3f0f5/0f4c5c?text=${roomType}+${roomLocation}+Room+${roomId}+Image+${i}`);
-      return placeholders;
-    }
-    function getGenderText(uniqueId) {
-      let isMale = customRoomGender[uniqueId] === 'male';
-      return isMale ? 'Male Only' : 'Female Only';
-    }
-    function getGenderIcon(uniqueId) {
-      let isMale = customRoomGender[uniqueId] === 'male';
-      return isMale ? '<i class="fas fa-mars"></i>' : '<i class="fas fa-venus"></i>';
-    }
-
-    // Base prices (fallback values)
-    const basePrices = { studio: 6000, classic: 6500, quad: 6500, doubleMale: 7500, doubleFemale: 8000, solo: 8500, trio: 7000 };
-    
-    // Generate room data
-    const roomData = [];
-    let idCounter = 0;
-    
-    const studioNames = ["Studio Unit in Pioneer Heights", "Studio Unit in Pioneer Heights", "Studio Unit in Pines Peak", "Studio Unit in Pines Peak", "Studio Unit in Pines Peak", "Studio Unit in Pines Peak"];
-    for(let i = 0; i < 6; i++) {
-      let capacity = i < 3 ? "6 pax" : "10 pax";
-      let price = getRoomPrice(idCounter, 'studio', 'mandaluyong', basePrices.studio, studioNames[i], capacity);
-      let originalPrice = getRoomOriginalPrice(idCounter, 'studio', 'mandaluyong', basePrices.studio, capacity);
-      let hasPromo = getRoomHasPromo(idCounter, 'studio', 'mandaluyong');
-      roomData.push({ uniqueId: idCounter++, type: 'studio', location: 'mandaluyong', name: studioNames[i], capacity: capacity, price: price, originalPrice: originalPrice, hasPromo: hasPromo });
-    }
-    
-    const classicNames = ["Classic Room in Ridgewood Towers", "Classic Room in Ridgewood Towers", "Classic Room in Ridgewood Towers", "Classic Room in Ridgewood Towers", "Classic Room in Ridgewood Towers", "Classic Room in Ridgewood Towers", "Classic Room in Ridgewood Towers"];
-    for(let i = 0; i < 7; i++) {
-      let price = getRoomPrice(idCounter, 'classic', 'taguig', basePrices.classic, classicNames[i]);
-      let originalPrice = getRoomOriginalPrice(idCounter, 'classic', 'taguig', basePrices.classic);
-      let hasPromo = getRoomHasPromo(idCounter, 'classic', 'taguig');
-      roomData.push({ uniqueId: idCounter++, type: 'classic', location: 'taguig', name: classicNames[i], capacity: '6-8 pax', price: price, originalPrice: originalPrice, hasPromo: hasPromo });
-    }
-    
-    const quadNames = ["Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Ridgewood Towers", "Quad Sharing in Pines Peak", "Quad Sharing in Pines Peak", "Quad Sharing in Pines Peak", "Quad Sharing in Pines Peak", "Quad Sharing in Pioneer Heights", "Quad Sharing in Pioneer Heights", "Quad Sharing in Pioneer Heights", "Quad Sharing in Pioneer Heights", "Quad Sharing in Pioneer Heights", "Quad Sharing in Pioneer Heights"];
-    for(let i = 0; i < 17; i++) {
-      let price = getRoomPrice(idCounter, 'quad', 'taguig', basePrices.quad, quadNames[i]);
-      let originalPrice = getRoomOriginalPrice(idCounter, 'quad', 'taguig', basePrices.quad);
-      let hasPromo = getRoomHasPromo(idCounter, 'quad', 'taguig');
-      roomData.push({ uniqueId: idCounter++, type: 'quad', location: 'taguig', name: quadNames[i], capacity: '4 pax', price: price, originalPrice: originalPrice, hasPromo: hasPromo });
-    }
-    for(let i = 0; i < 10; i++) {
-      let price = getRoomPrice(idCounter, 'quad', 'mandaluyong', basePrices.quad, quadNames[17 + i]);
-      roomData.push({ uniqueId: idCounter++, type: 'quad', location: 'mandaluyong', name: quadNames[17 + i], capacity: '4 pax', price: price, originalPrice: null, hasPromo: false });
-    }
-    
-    const doubleNames = ["Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers", "Double Sharing in Ridgewood Towers"];
-    for(let i = 0; i < 31; i++) {
-      let defaultPrice = i % 2 === 0 ? basePrices.doubleFemale : basePrices.doubleMale;
-      let price = getRoomPrice(idCounter, 'double', 'taguig', defaultPrice, doubleNames[i]);
-      roomData.push({ uniqueId: idCounter++, type: 'double', location: 'taguig', name: doubleNames[i], capacity: '2 pax', price: price, originalPrice: null, hasPromo: false });
-    }
-    const doubleMandaluyongNames = ["Double Sharing in Pioneer Heights", "Double Sharing in Pioneer Heights", "Double Sharing in Pines Peak", "Double Sharing in Pines Peak"];
-    for(let i = 0; i < 4; i++) {
-      let defaultPrice = i % 2 === 0 ? basePrices.doubleFemale : basePrices.doubleMale;
-      let price = getRoomPrice(idCounter, 'double', 'mandaluyong', defaultPrice, doubleMandaluyongNames[i]);
-      roomData.push({ uniqueId: idCounter++, type: 'double', location: 'mandaluyong', name: doubleMandaluyongNames[i], capacity: '2 pax', price: price, originalPrice: null, hasPromo: false });
-    }
-    
-    const soloNames = ["Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers", "Solo Room in Ridgewood Towers"];
-    for(let i = 0; i < 12; i++) {
-      let price = getRoomPrice(idCounter, 'solo', 'taguig', basePrices.solo, soloNames[i]);
-      roomData.push({ uniqueId: idCounter++, type: 'solo', location: 'taguig', name: soloNames[i], capacity: '1 pax', price: price, originalPrice: null, hasPromo: false });
-    }
-    
-    const trioNames = ["Triple Sharing in Ridgewood Towers"];
-    for(let i = 0; i < 1; i++) {
-      let price = getRoomPrice(idCounter, 'trio', 'taguig', basePrices.trio, trioNames[i]);
-      roomData.push({ uniqueId: idCounter++, type: 'trio', location: 'taguig', name: trioNames[i], capacity: '3 pax', price: price, originalPrice: null, hasPromo: false });
-    }
-    
-    // ── NEW UNIT — 3 bedrooms, Floor 15, Taguig, Female ─────────
-    // Room 88: Classic Room (bedroom 1) — 6 pax, ₱6,500, no promo
-    roomData.push({
-      uniqueId: 88, type: 'classic', location: 'taguig',
-      name: 'Classic Room in Ridgewood Towers',
-      capacity: '6 pax',
-      price: 6500,
-      originalPrice: null,
-      hasPromo: false,
-    });
-    // Room 89: Double Sharing (bedroom 2) — 2 pax, ₱7,500
-    roomData.push({
-      uniqueId: 89, type: 'double', location: 'taguig',
-      name: 'Double Sharing in Ridgewood Towers',
-      capacity: '2 pax',
-      price: 7500,
-      originalPrice: null,
-      hasPromo: false,
-    });
-    // Room 90: Double Sharing (bedroom 3) — 2 pax, ₱7,500
-    roomData.push({
-      uniqueId: 90, type: 'double', location: 'taguig',
-      name: 'Double Sharing in Ridgewood Towers',
-      capacity: '2 pax',
-      price: 7500,
-      originalPrice: null,
-      hasPromo: false,
-    });
-
-    // Sort function: NEW rooms first, then Recommended rooms, then by name
-    function sortRoomsByPriority(rooms) {
-      return [...rooms].sort((a, b) => {
-        const aNew = getRoomHasNew(a.uniqueId);
-        const bNew = getRoomHasNew(b.uniqueId);
-        if (aNew && !bNew) return -1;
-        if (!aNew && bNew) return 1;
-        
-        const aRecommended = getRoomHasRecommended(a.uniqueId);
-        const bRecommended = getRoomHasRecommended(b.uniqueId);
-        if (aRecommended && !bRecommended) return -1;
-        if (!aRecommended && bRecommended) return 1;
-        
-        return a.name.localeCompare(b.name);
-      });
-    }
-    
-    function getRoomPrice(roomId, roomType, location, defaultPrice, roomName, capacity) {
-      if (customRoomPrices[roomId] !== undefined) return customRoomPrices[roomId];
-      if (roomType === 'classic' && location === 'taguig') return 5000;
-      if (roomType === 'quad') return 6500;
-      if (roomType === 'studio') {
-        if (capacity && capacity.includes('10')) return 6500;
-        return 6000;
-      }
-      if (roomType === 'double') {
-        if (location === 'taguig' && roomName.includes('Double Sharing in Ridgewood Towers')) {
-          if (customRoomGender[roomId] === 'female') return roomId % 2 === 0 ? 8000 : 7500;
-          return 7500;
-        }
-        return defaultPrice;
-      }
-      return defaultPrice;
-    }
-    
-    function getRoomOriginalPrice(roomId, roomType, location, defaultPrice, capacity) {
-      if (customRoomPrices[roomId] !== undefined) return null;
-      if (roomType === 'classic' && location === 'taguig') return 6500;
-      return null;
-    }
-    
-    function getRoomHasPromo(roomId, roomType, location) {
-      if (customRoomPrices[roomId] !== undefined) return false;
-      if (roomType === 'classic' && location === 'taguig') return true;
-      return false;
-    }
-    
-    const roomGrid = document.getElementById('roomGrid');
-    let currentRoomFilter = 'all';
-    let currentLocationFilter = 'all';
-    let currentGenderFilter = 'all';
-    
-    function renderCards() {
-      roomGrid.innerHTML = '';
-      let filtered = roomData.filter(room => {
-        const typeMatch = currentRoomFilter === 'all' || room.type === currentRoomFilter;
-        const locationMatch = currentLocationFilter === 'all' || room.location === currentLocationFilter;
-        const genderMatch = currentGenderFilter === 'all' || customRoomGender[room.uniqueId] === currentGenderFilter;
-        return typeMatch && locationMatch && genderMatch;
-      });
-      
-      // Sort filtered rooms: NEW first, then Recommended, then by name
-      filtered = sortRoomsByPriority(filtered);
-      
-      filtered.forEach((room) => {
-        let priceHtml;
-        if (room.hasPromo) {
-          priceHtml = `
-            <div class="price-wrapper">
-              <span class="old-price">₱${room.originalPrice.toLocaleString()}</span>
-              <span class="room-price">₱${room.price.toLocaleString()} <small>/month</small></span>
-            </div>
-            <span class="vat-text">*VAT excluded</span>
-          `;
-        } else {
-          priceHtml = `
-            <div class="room-price">₱${room.price.toLocaleString()} <small>/month</small></div>
-            <span class="vat-text">*VAT excluded</span>
-          `;
-        }
-        
-        const roomImages = getRoomImages(room.uniqueId, room.type, room.location);
-        const mainImage = roomImages[0];
-        const hasRecommended = getRoomHasRecommended(room.uniqueId);
-        const hasNew = getRoomHasNew(room.uniqueId);
-        const frontTags = getFrontCardTags(room.uniqueId, room.type, room.location, room.name, room.price);
-        
-        const card = document.createElement('div');
-        card.className = 'room-card';
-        card.setAttribute('data-type', room.type);
-        card.setAttribute('data-location', room.location);
-        card.setAttribute('data-room-id', room.uniqueId);
-        card.onclick = (e) => {
-          if (e.target.classList.contains('btn-secondary') || e.target.classList.contains('btn-inquire')) return;
-          showRoomDetails(room.uniqueId);
-        };
-        
-        let badgeHtml = '';
-        if (hasNew) {
-          badgeHtml = '<div class="new-badge"><i class="fas fa-star"></i> NEW</div>';
-        } else if (hasRecommended) {
-          badgeHtml = '<div class="recommended-badge"><i class="fas fa-star"></i> Most Recommended</div>';
-        }
-        
-        card.innerHTML = `
-          <div class="room-image">
-            <img src="${mainImage}" alt="${room.name}" onerror="this.src='https://placehold.co/600x400/e3f0f5/0f4c5c?text=${encodeURIComponent(room.name)}'">
-            <div class="room-capacity"><i class="fas fa-users"></i> ${room.capacity}</div>
-            ${badgeHtml}
-          </div>
-          <div class="room-content">
-            <h3 class="room-title">${room.name}</h3>
-            <div class="location-text"><i class="fas fa-location-dot"></i> ${room.location === 'taguig' ? 'Taguig City' : 'Mandaluyong City'}</div>
-            <div class="room-features">
-              ${frontTags.map(tag => `<span class="feature-badge"><i class="fas fa-circle-check"></i> ${tag}</span>`).join('')}
-            </div>
-            <div class="price-container">${priceHtml}</div>
-            <div class="room-actions">
-              <button class="btn-secondary" onclick="event.stopPropagation(); showRoomDetails(${room.uniqueId})">View Details</button>
-              <button class="btn-inquire" onclick="event.stopPropagation(); openAppointmentModalFromRoom(${room.uniqueId})">Inquire Now</button>
-            </div>
-          </div>
-        `;
-        roomGrid.appendChild(card);
-      });
-    }
-    
-    function lockBodyScroll() { scrollPosition = window.scrollY; document.body.classList.add('modal-open'); document.body.style.top = `-${scrollPosition}px`; }
-    function unlockBodyScroll() { document.body.classList.remove('modal-open'); document.body.style.top = ''; window.scrollTo(0, scrollPosition); }
-    
-    function showRoomDetails(uniqueId) {
-      currentRoomData = roomData.find(r => r.uniqueId === uniqueId);
-      if (!currentRoomData) return;
-      
-      const genderText = getGenderText(currentRoomData.uniqueId);
-      const genderIcon = getGenderIcon(currentRoomData.uniqueId);
-      const floorNumber = getRoomFloor(currentRoomData.uniqueId);
-      const floorDisplay = floorNumber ? `Floor ${floorNumber}` : 'Floor TBA';
-      
-      document.getElementById('modalRoomTitle').innerHTML = currentRoomData.name;
-      document.getElementById('modalRoomGenderFloor').innerHTML = `
-        <span style="background:${genderText === 'Male Only' ? 'var(--male-bg)' : 'var(--female-bg)'}; color:white; padding:4px 12px; border-radius:20px; font-size:0.8rem;"><i class="fas ${genderText === 'Male Only' ? 'fa-mars' : 'fa-venus'}"></i> ${genderText}</span>
-        <span style="background:var(--bg-tertiary); color:var(--accent-1); padding:4px 12px; border-radius:20px; font-size:0.8rem;"><i class="fas fa-layer-group"></i> ${floorDisplay}</span>
-      `;
-      document.getElementById('modalRoomDescription').textContent = `Modern ${currentRoomData.type} room with premium amenities.`;
-      let priceHtml;
-      if (currentRoomData.hasPromo) {
-        priceHtml = `
-          <div class="price-wrapper">
-            <span class="old-price">₱${currentRoomData.originalPrice.toLocaleString()}</span>
-            <span class="room-price">₱${currentRoomData.price.toLocaleString()} <span style="font-size:0.7rem;">/month</span></span>
-          </div>
-        `;
-      } else {
-        priceHtml = `<span class="room-price">₱${currentRoomData.price.toLocaleString()} <span style="font-size:0.7rem;">/month</span></span>`;
-      }
-      document.getElementById('modalRoomPrice').innerHTML = priceHtml;
-      document.getElementById('capacityText').textContent = currentRoomData.capacity;
-      
-      const modalTags = getModalInclusionTags(currentRoomData.uniqueId, currentRoomData.type, currentRoomData.location, currentRoomData.name, currentRoomData.price);
-      
-      document.getElementById('modalRoomFeatures').innerHTML = modalTags.map(tag => {
-        let icon = '';
-        if (tag.includes('WiFi')) icon = '<i class="fas fa-wifi"></i>';
-        else if (tag.includes('Drawers')) icon = '<i class="fas fa-lock"></i>';
-        else if (tag.includes('Kitchen')) icon = '<i class="fas fa-utensils"></i>';
-        else if (tag.includes('CR')) icon = '<i class="fas fa-toilet"></i>';
-        else if (tag.includes('Air') || tag.includes('Fan')) icon = '<i class="fas fa-snowflake"></i>';
-        else if (tag.includes('Housekeeping')) icon = '<i class="fas fa-broom"></i>';
-        else if (tag.includes('Pool') || tag.includes('Gym')) icon = '<i class="fas fa-dumbbell"></i>';
-        else icon = '<i class="fas fa-check-circle"></i>';
-        return `<div class="inclusion-item">${icon} ${tag}</div>`;
-      }).join('');
-      
-      currentRoomImages = getRoomImages(currentRoomData.uniqueId, currentRoomData.type, currentRoomData.location);
-      currentSlide = 0;
-      updateSlideshowImages();
-      document.getElementById('detailsModal').style.display = 'block';
-      lockBodyScroll();
-    }
-    
-    function updateSlideshowImages() {
-      const slideshowImg = document.getElementById('slideshowImage');
-      const thumbContainer = document.getElementById('thumbnailContainer');
-      const dotsContainer = document.getElementById('slideDots');
-      if (!slideshowImg || !currentRoomImages.length) return;
-      slideshowImg.src = currentRoomImages[currentSlide];
-      slideshowImg.onerror = function() { this.src = 'https://placehold.co/800x500/e3f0f5/0f4c5c?text=Room+Image'; };
-      document.getElementById('currentSlideNum').textContent = currentSlide + 1;
-      document.getElementById('totalSlidesNum').textContent = currentRoomImages.length;
-      dotsContainer.innerHTML = '';
-      for(let i = 0; i < currentRoomImages.length; i++) {
-        const dot = document.createElement('span');
-        dot.className = 'dot' + (i === currentSlide ? ' active' : '');
-        dot.onclick = () => { currentSlide = i; updateSlideshowImages(); };
-        dotsContainer.appendChild(dot);
-      }
-      if (thumbContainer) {
-        thumbContainer.innerHTML = '';
-        currentRoomImages.forEach((img, i) => {
-          const thumb = document.createElement('img');
-          thumb.src = img;
-          thumb.className = 'thumbnail' + (i === currentSlide ? ' active' : '');
-          thumb.onerror = () => { thumb.src = 'https://placehold.co/50x45/e3f0f5/0f4c5c?text=Thumb'; };
-          thumb.onclick = () => { currentSlide = i; updateSlideshowImages(); };
-          thumbContainer.appendChild(thumb);
-        });
-      }
-    }
-    
-    function changeSlide(d) { if (!currentRoomImages.length) return; currentSlide += d; if (currentSlide < 0) currentSlide = currentRoomImages.length - 1; if (currentSlide >= currentRoomImages.length) currentSlide = 0; updateSlideshowImages(); }
-    function closeRoomDetailModal() { document.getElementById('detailsModal').style.display = 'none'; unlockBodyScroll(); }
-    
-    function openAppointmentModalFromRoom(uniqueId) {
-      const room = roomData.find(r => r.uniqueId === uniqueId);
-      document.getElementById('appointmentModal').style.display = 'block';
-      lockBodyScroll();
-      if (room) {
-        document.getElementById('selectedRoomId').value = `${room.type}_${room.location}_${room.uniqueId}`;
-        const roomDropdown = document.getElementById('preferredRoom');
-        if (roomDropdown) {
-          for (let option of roomDropdown.options) {
-            if ((room.type === 'classic' && option.text.includes('Classic')) ||
-                (room.type === 'quad' && option.text.includes('Quad')) ||
-                (room.type === 'double' && option.text.includes('Double')) ||
-                (room.type === 'solo' && option.text.includes('Solo')) ||
-                (room.type === 'studio' && option.text.includes('Studio')) ||
-                (room.type === 'trio' && option.text.includes('Trio'))) {
-              option.selected = true; break;
-            }
-          }
-        }
-      }
-      const today = new Date().toISOString().split('T')[0];
-      document.querySelectorAll('#appointmentModal input[type="date"]').forEach(i => i.setAttribute('min', today));
-    }
-    
-    function openAppointmentModalFromDetails() { 
-      document.getElementById('appointmentModal').style.display = 'block'; 
-      lockBodyScroll(); 
-      if (currentRoomData) document.getElementById('selectedRoomId').value = `${currentRoomData.type}_${currentRoomData.location}_${currentRoomData.uniqueId}`; 
-      const today = new Date().toISOString().split('T')[0]; 
-      document.querySelectorAll('#appointmentModal input[type="date"]').forEach(i => i.setAttribute('min', today)); 
-    }
-    
-    function closeAppointmentModal() { document.getElementById('appointmentModal').style.display = 'none'; unlockBodyScroll(); }
-    
-    document.querySelectorAll('.filter-tag[data-filter-type="room"]').forEach(tag => {
-      tag.addEventListener('click', function() {
-        document.querySelectorAll('.filter-tag[data-filter-type="room"]').forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-        currentRoomFilter = this.getAttribute('data-filter');
-        renderCards();
-      });
-    });
-    
-    document.querySelectorAll('.filter-tag[data-filter-type="location"]').forEach(tag => {
-      tag.addEventListener('click', function() {
-        document.querySelectorAll('.filter-tag[data-filter-type="location"]').forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-        currentLocationFilter = this.getAttribute('data-filter');
-        renderCards();
-      });
-    });
-    
-    document.querySelectorAll('.filter-tag[data-filter-type="gender"]').forEach(tag => {
-      tag.addEventListener('click', function() {
-        document.querySelectorAll('.filter-tag[data-filter-type="gender"]').forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-        currentGenderFilter = this.getAttribute('data-filter');
-        renderCards();
-      });
-    });
-    
-    window.onclick = function(e) { if (e.target.classList.contains('modal')) { e.target.style.display = 'none'; unlockBodyScroll(); } };
-    
-    renderCards();
-  </script>
+  <div class="fine"><span>© 2026 Citispace Properties</span><span><a href="https://commons.wikimedia.org/wiki/File:View_from_Grand_Hyatt_Manila_overlooking_Bonifacio_Global_City_and_Makati_skylines_at_sunset.jpg">Skyline photo by Mickeyeva</a> · Cropped and resized under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span></div>
+</div></footer>
+<dialog id="overlay" aria-labelledby="overlay-title"></dialog>
+<div class="notice" role="status" aria-live="polite"></div>
 </body>
 </html>
