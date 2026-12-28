@@ -706,3 +706,245 @@ dialog[data-stage="inquiry"]{width:min(650px,94vw)}
   .lease-strip select{max-width:102px}
   .guide-tools .tabs button{font-size:12px}
 }
+
+
+/* Direct reservations stay separate from optional third-party booking. */
+.direct-tag{border-radius:7px;color:#13534b;background:#e0f2eb;font-size:13px;font-weight:700;line-height:1;padding:7px 10px;align-self:center}
+.room-body .direct-rate{gap:6px 10px}
+.direct-rate .price{white-space:nowrap}
+.platform-choice,.back-to-direct{display:inline-flex;gap:7px;align-items:center;color:#355f5a;min-height:44px;font-weight:600;font-size:14px;margin-top:10px}
+.platform-choice:hover,.back-to-direct:hover,.all-online:hover{color:var(--orange);text-decoration:underline;text-underline-offset:4px}
+.platform-choice .icon,.back-to-direct .icon{flex-shrink:0}
+.platform-intro,.direct-lead{font-size:15px;line-height:1.5;color:var(--muted)}
+.direct-booking .chosen-stay{margin-top:14px}
+.direct-booking .chosen-stay img{height:84px}
+.direct-booking .nights{padding:13px 15px;border:1px solid #cee6dc;background:#edf7f2}
+.estimate-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:15px;font-weight:570;font-variant-numeric:tabular-nums}
+.estimate-row strong{font-size:22px;letter-spacing:-.035em;color:#10413b}
+.direct-booking .nights p{font-size:13px;color:#385954}
+.direct-booking .nights p+p{margin-top:4px;font-weight:640}
+.direct-contact{border-top:1px solid var(--hair);padding-top:17px;margin:2px 0 0;font-size:18px}
+.direct-booking .inquiry [type=submit]{background:var(--orange);color:white}
+.direct-booking .inquiry [type=submit]:hover{background:#96350b}
+.direct-booking .inquiry [type=submit]:disabled{opacity:.64}
+@media(max-width:660px){
+ .direct-lead,.platform-intro{font-size:14px}
+ .direct-booking .chosen-stay img{width:65px;height:74px}
+ .direct-booking .chosen-stay{gap:10px;padding:11px}
+ .direct-booking .chosen-stay h3{font-size:15px}
+ .direct-booking .inquiry input[type=date]{min-width:0;max-width:100%;padding-inline:7px}
+ .direct-booking .inquiry label{min-width:0}
+ .direct-rate .direct-tag{padding:6px 8px;font-size:12px}
+ .room-body .direct-rate{gap:6px 9px}
+}
+@media(max-width:390px){
+ .direct-booking .inquiry{column-gap:10px}
+ .direct-booking .inquiry label:has(input[type=date]){grid-column:1/-1}
+ .direct-booking .inquiry label:has(input[type=email]),.direct-booking .inquiry label:has(input[type=tel]){grid-column:1/-1}
+}
+
+/* Property controls support the existing search and filters. */
+.catalog-intro{padding-top:32px}
+.catalogue{padding-top:24px}
+.unit-locations{margin:0 0 24px;min-width:0}
+.location-label{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:12px}
+.location-label h2{font-size:19px;letter-spacing:-.03em;font-weight:670}
+.unit-search{display:flex;align-items:center;gap:9px;border:1px solid #c9dcd6;border-radius:11px;padding:0 12px;background:#fff;color:#386362;width:255px}
+.unit-search:focus-within{outline:2px solid var(--teal);outline-offset:2px}
+.unit-search input{flex:1;min-width:0;font-size:15px;border:0;background:none;padding:10px 0;width:100%;color:var(--ink)}
+.unit-search input:focus{outline:0}
+.unit-search input::placeholder{color:#546d6a}
+.place-options{display:grid;grid-template-columns:0.91fr 1.12fr 1fr 1fr 1.25fr 1.05fr 1.12fr;gap:10px}
+.place-options button{padding:12px 14px;border:1px solid #d2e0dc;border-radius:13px;text-align:left;display:flex;flex-direction:column;gap:4px;justify-content:center;background:white;min-width:0}
+.place-options button:hover{background:#f5faf8;border-color:#9ebbb3}
+.place-options button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.place-options span{display:flex;width:100%;align-items:center;font-weight:690;font-size:15px;line-height:1.25;gap:6px;justify-content:space-between}
+.place-options b{background:var(--tint);font-size:12px;line-height:1.55;font-weight:640;color:#1a5650;border-radius:6px;padding:0 6px}
+.place-options small{font-size:13px;color:var(--muted)}
+.place-options button[aria-pressed=true] small{color:#d5ede7}
+.place-menu{display:none}
+.property-head{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;grid-column:1/-1;padding-top:22px;border-top:1px solid var(--hair);margin:9px 0 -18px}
+.property-head:first-child{margin-top:0;padding-top:15px}
+.property-head p{display:flex;align-items:center;gap:5px;color:var(--teal);font-size:14px;font-weight:600;margin:0 0 5px}
+.property-head h3{font-size:clamp(22px,2.1vw,27px);letter-spacing:-.04em;line-height:1.16}
+.property-head>span{font-size:14px;color:var(--muted);white-space:nowrap}
+.unit-card .badge{letter-spacing:.01em;padding:8px 11px;font-size:13px;font-weight:720}
+.unit-photos{position:absolute;bottom:12px;right:12px;color:white;background:rgba(10,35,37,.82);padding:5px 8px;border-radius:8px;display:flex;align-items:center;gap:5px;font-size:12px;font-weight:660;line-height:1}
+.unit-specs{display:flex;align-items:center;gap:5px;font-size:14px;color:var(--muted);margin:4px 0 9px}
+.unit-specs span{margin:0 2px}
+.unit-card .card-info h3{line-height:1.23}
+.platform-choice{display:flex;width:fit-content;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#91ada6}
+.platform-choice .icon{margin-top:2px}
+.gallery .thumbs{justify-content:flex-start;overflow-x:auto;padding:3px 0;scrollbar-width:thin;overscroll-behavior-x:contain}
+.gallery .thumbs button{flex:1 0 44px;min-width:44px}
+@media(max-width:1160px){
+ .place-options{gap:7px}
+ .place-options button{padding:10px}
+ .place-options span{font-size:14px}
+ .place-options small{font-size:12px}
+ .place-options b{padding:0 5px}
+}
+@media(max-width:1050px){
+ .place-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .place-options button:first-child{grid-row:span 2}
+}
+@media(max-width:760px){
+ .catalog-intro{padding-top:20px}
+ .catalogue{padding-top:18px}
+ .unit-locations{margin-bottom:16px;display:grid;gap:9px}
+ .location-label{display:contents}
+ .location-label h2{font-size:16px}
+ .unit-search{width:100%;order:3}
+ .unit-search input{font-size:16px;padding:10px 0}
+ .place-options{display:none}
+ .place-menu{display:block;min-width:0}
+ .place-menu select{margin:0;width:100%;min-height:44px;padding:9px 10px;font-size:16px;border:1px solid #c9dcd6;border-radius:11px;color:var(--green)}
+ .property-head{margin:4px 0 -10px;padding-top:17px}
+ .property-head:first-child{padding-top:13px;margin-top:0}
+ .property-head h3{font-size:21px}
+ .property-head p{font-size:13px;margin-bottom:3px}
+ .property-head>span{font-size:13px}
+ .unit-card .unit-specs{font-size:13px}
+}
+@media(min-width:470px) and (max-width:760px){
+ .unit-locations{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .location-label h2{grid-column:1/-1}
+ .unit-search input{font-size:15px}
+ .place-menu select{font-size:15px}
+}
+
+/* Keep the location and room visible together on smaller screens. */
+@media(max-width:760px){
+ .mode-nightly .catalog-intro{padding-top:16px;background:linear-gradient(var(--wash) calc(100% - 28px),transparent 0)}
+ .mode-nightly .catalog-intro .heading{margin-bottom:14px}
+ .mode-nightly .catalog-intro h1{font-size:29px}
+ .mode-nightly .catalog-intro .heading p{display:none}
+ .mode-nightly .catalog-intro .search-box{padding:12px;gap:9px 0}
+ .mode-nightly:not(:has(#filters:not([hidden]))) .catalog-intro .search-field:has([name=budget]),.mode-nightly:not(:has(#filters:not([hidden]))) .catalog-intro .search-box button[type=submit]{display:none}
+ .mode-nightly .catalogue{padding-top:12px}
+ .mode-nightly .unit-locations{gap:8px;margin-bottom:12px}
+ .mode-nightly .location-label h2{display:none}
+ .mode-nightly .location-label input{padding-block:9px}
+ .mode-nightly .results-head{margin-bottom:10px}
+ .mode-nightly .catalogue>.rate-note{display:none}
+ .mode-nightly .property-head{padding-top:10px;margin:0 0 -15px}
+ .mode-nightly .property-head p{font-size:12px}
+ .mode-nightly .property-head h3{font-size:20px}
+}
+.unit-card .unit-photos{right:auto;left:12px}
+
+/* Direct-booking amenity summaries and the full per-room guide. */
+.unit-specs{flex-wrap:wrap;row-gap:1px}
+.unit-specs .unit-highlight{font-size:inherit;font-weight:590;color:var(--teal)}
+.room-counts{font-weight:480;font-size:15px;color:var(--muted)}
+.with-amenities .room-type{line-height:1.35}
+.with-amenities .detail-note{font-size:13px}
+.with-amenities .facts{margin-top:12px}
+.with-amenities .rate-disclaimer{margin-bottom:7px}
+.room-perks{margin-top:15px;border-top:1px solid var(--hair);padding-top:5px}
+.perks-head,.amenity-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.room-perks .perks-head h3{font-size:17px;letter-spacing:-.025em;padding:0;border:0;margin:0}
+.perks-more{display:inline-flex;align-items:center;gap:6px;min-height:42px;color:var(--teal);font-size:14px;line-height:1.3;font-weight:670}
+.perks-more:hover,.perks-fee button:hover,.amenity-blank button:hover{color:var(--orange)}
+.perks-short,.amenity-panel ul{list-style:none;padding:0;margin:0}
+.perks-short{display:grid;grid-template-columns:1fr 1.12fr;gap:9px 13px;margin-top:5px;font-size:14px;line-height:1.37}
+.perks-short li,.perks-bed,.perks-fee,.amenity-panel li,.amenity-panel h3,.access-grid>div,.amenity-find{display:flex;align-items:flex-start;gap:9px}
+.perks-short svg,.perks-bed svg,.amenity-panel svg,.perks-fee svg{color:var(--teal);flex:none}
+.perks-bed,.perks-fee{font-size:13px;line-height:1.42;color:var(--muted)}
+.perks-bed{margin-top:12px}
+.perks-fee{margin-top:8px}
+.perks-fee button,.amenity-blank button{font-weight:650;color:var(--teal);text-decoration:underline;text-decoration-color:#99b3b1;text-underline-offset:3px}
+.with-amenities .platform-choice{margin-top:4px}
+dialog[data-stage="amenities"]{width:min(825px,95vw)}
+.amenity-panel{flex:none;padding:24px 32px 30px}
+.amenity-title .city{color:var(--muted);font-size:14px;text-transform:none;letter-spacing:normal}
+.amenity-title .city svg{color:var(--orange)}
+.amenity-title h2{font-size:clamp(26px,3vw,33px);margin-top:7px}
+.amenity-find{width:min(100%,245px);position:relative;align-items:center}
+.amenity-find svg{position:absolute;left:14px;color:#4a6866}
+.amenity-find input{width:100%;padding:11px 12px 11px 40px;font-size:15px;line-height:1.4}
+.amenity-panel h3{font-size:18px;margin:0 0 14px;align-items:center;letter-spacing:-.025em}
+.amenity-result{margin-top:16px;font-size:14px;font-weight:650;color:var(--teal)}
+.access-guidance{padding:0 18px;border-radius:13px;background:#eff6f4;margin-top:20px}
+.access-guidance summary{padding:14px 0;color:var(--green)}
+.access-guidance summary h3{display:flex;align-items:center;width:100%;margin:0;gap:12px;font-size:16px}
+.access-guidance summary h3 span{font-size:13px;font-weight:470;letter-spacing:normal;color:#466462}
+.access-guidance summary svg{margin-left:auto}
+.access-guidance[open]{padding-bottom:15px}
+.access-guidance[open] summary{margin-bottom:16px;border-bottom:1px solid #d0e3dd}
+.access-guidance[open] summary h3 span{display:none}
+.access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.access-grid>div{gap:10px}
+.access-grid>div:last-child:nth-child(odd){grid-column:1/-1}
+.access-grid h4{margin:0 0 3px;font-size:15px;color:var(--green);line-height:1.3}
+.access-grid p,.amenity-panel li{font-size:14px;line-height:1.5}
+.access-grid p{color:#345353}
+.access-foot{font-size:13px;line-height:1.5;border-top:1px solid #d0e3dd;margin-top:15px;padding-top:11px;color:#45605f}
+.amenity-group,.amenity-absent{padding:23px 0;border-bottom:1px solid var(--hair)}
+.amenity-panel ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 26px}
+.amenity-panel li svg{margin-top:3px}
+.amenity-absent{padding-bottom:3px;border:none}
+.amenity-absent li,.amenity-absent li svg,.amenity-absent h3 svg{color:var(--muted)}
+.amenity-blank{margin:30px auto 16px;text-align:center;color:var(--muted)}
+.amenity-actions .outline{color:var(--green)}
+#filters label:has([name=amenity]){flex:1.15}
+#filters label:has([name=building]){flex:1.26}
+@media(min-width:841px) and (max-width:1080px){
+ #filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #filters .sub-link{justify-self:start}
+}
+@media(max-width:1199px){
+ .perks-short{gap:9px 10px;font-size:13.5px}
+}
+@media(min-width:701px) and (max-width:880px), (max-width:388px){
+ .perks-short{gap:9px 8px;font-size:13px}
+ .perks-short li{gap:6px}
+ .perks-head{gap:0 8px}
+ .perks-head .perks-more{font-size:13px;gap:4px}
+ .room-perks .perks-head h3{font-size:16px}
+}
+@media(max-width:700px){
+ dialog[data-stage="amenities"]{width:100%;max-height:96vh;max-height:96dvh;border-radius:18px 18px 0 0;margin:auto 0 0}
+ .amenity-panel{padding:20px 5%}
+ .amenity-title h2{margin-top:5px}
+ .amenity-find{width:100%;margin-top:5px}
+ .amenity-find input{font-size:16px}
+ .access-guidance{margin-top:16px;padding:0 15px}
+ .access-grid{grid-template-columns:1fr;gap:14px}
+ .access-grid>div{gap:9px}
+ .amenity-group,.amenity-absent{padding:20px 0}
+ .amenity-panel ul{column-gap:16px}
+ .amenity-absent{padding-bottom:4px}
+ .amenity-actions .btn{gap:6px}
+ .room-counts{font-size:14px}
+ .perks-short{row-gap:12px;margin-top:6px}
+ .perks-fee{line-height:1.6}
+ .perks-fee svg{margin-top:2px}
+ .perks-fee button{padding-block:4px;margin-block:-4px}
+}
+@media(max-width:530px){
+ .amenity-panel ul{grid-template-columns:1fr;gap:10px}
+ .amenity-panel li{font-size:15px}
+ .amenity-panel li svg{margin-top:4px}
+ .amenity-absent ul{gap:8px}
+}
+@media(max-width:360px){
+ .perks-short{font-size:12.5px;gap:10px 7px}
+ .perks-short li{gap:5px}
+ .perks-short svg{width:15px}
+ .amenity-actions .btn{font-size:13px}
+ .amenity-actions .outline svg{display:none}
+ .room-perks .perks-head h3{font-size:15px}
+}
+
+@media(max-width:700px),(min-width:701px) and (max-width:880px){
+ .with-amenities .facts{gap:6px}
+ .with-amenities .facts span{font-size:12px;padding:6px 7px;letter-spacing:-.01em}
+}
+.amenity-title,.access-guidance,.amenity-group,.amenity-absent{scroll-margin-top:78px}
+
+@media(max-width:560px){
+ .access-guidance summary h3{display:grid;grid-template-columns:1fr auto;gap:3px 8px}
+ .access-guidance summary h3 span{grid-column:1;line-height:1.4}
+ .access-guidance summary svg{grid-column:2;grid-row:1/3}
+}
